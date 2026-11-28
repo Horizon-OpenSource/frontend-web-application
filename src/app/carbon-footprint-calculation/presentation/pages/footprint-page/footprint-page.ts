@@ -59,11 +59,6 @@ export class FootprintPage implements OnInit {
     }
   }
 
-  protected async clearResults(): Promise<void> {
-    await this.store.clearResults();
-    this.notify('carbonFootprint.messages.cleared');
-  }
-
   private notify(key: string): void {
     this.snackBar.open(
       this.translate.instant(key),

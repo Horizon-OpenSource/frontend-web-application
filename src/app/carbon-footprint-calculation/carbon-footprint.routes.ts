@@ -1,12 +1,11 @@
 import { Routes } from '@angular/router';
 import { FootprintStore } from './application/footprint.store';
 import { FootprintRepository } from './domain/repository/footprint.repository';
-import { HttpFootprintRepository } from './infrastructure/http-footprint.repository';
+import { FootprintBackendRepository } from './infrastructure/footprint-backend.repository';
 
 /**
  * Routes of the Carbon Footprint Calculation bounded context.
- * To use the real API, replace `HttpFootprintRepository` with another implementation of
- * `FootprintRepository`; no other file of the bounded context needs to change.
+ * `FootprintRepository` is implemented by `FootprintBackendRepository` (Spring Boot API).
  */
 export const CARBON_FOOTPRINT_ROUTES: Routes = [
   {
@@ -15,7 +14,7 @@ export const CARBON_FOOTPRINT_ROUTES: Routes = [
       FootprintStore,
       {
         provide: FootprintRepository,
-        useClass: HttpFootprintRepository
+        useClass: FootprintBackendRepository
       },
     ],
     loadComponent: () =>

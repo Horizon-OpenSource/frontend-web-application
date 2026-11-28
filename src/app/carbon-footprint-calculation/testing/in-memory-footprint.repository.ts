@@ -4,7 +4,8 @@ import { EmissionFactor } from '../domain/model/emission-factor.entity';
 import { FootprintCalculation } from '../domain/model/footprint-calculation.entity';
 import { FootprintScope } from '../domain/model/footprint-scope';
 import { FootprintRepository } from '../domain/repository/footprint.repository';
-import { calculateFootprint } from '../domain/service/footprint-calculator';
+import { CalculationOutcome } from '../domain/model/calculation-outcome.model';
+import { emulateBackendCalculation } from './backend-calculation.emulator';
 
 const STORAGE_KEY = 'ecotrack-footprint-state';
 const DEMO_FACTOR_SOURCE = 'Illustrative demo value';
@@ -142,26 +143,28 @@ export class InMemoryFootprintRepository extends FootprintRepository {
     return [...this.read().calculations];
   }
 
-  async replaceCalculations(
-    period: string,
-    calculations: readonly FootprintCalculation[],
-  ): Promise<void> {
+  async calculate(period: string): Promise<CalculationOutcome> {
     const state = this.read();
-    state.calculations = [
-      ...state.calculations.filter((item) => item.period !== period),
-      ...calculations,
-    ];
-    this.write(state);
+    let sequence = state.calculations.length;
+    const outcome = emulateBackendCalculation(period, ACTIVITY_DATA, state.assignments, EMISSION_FACTORS, {
+      calculatedAt: new Date().toISOString(),
+      newId: () => `calc-${++sequence}`,
+    });
+    if (outcome.status === 'COMPLETED') {
+      state.calculations = [
+        ...state.calculations.filter((item) => item.period !== period),
+        ...outcome.calculations,
+      ];
+      this.write(state);
+    }
+    return outcome;
   }
 
-  async clearCalculations(): Promise<void> {
+  /** Test helper: removes every stored calculation. */
+  clearCalculations(): void {
     const state = this.read();
     state.calculations = [];
     this.write(state);
-  }
-
-  async reset(): Promise<void> {
-    this.write(seedState());
   }
 
   private read(): StoredState {
@@ -194,7 +197,7 @@ export class InMemoryFootprintRepository extends FootprintRepository {
 
 function seedState(): StoredState {
   let sequence = 0;
-  const outcome = calculateFootprint('2026-06', ACTIVITY_DATA, SEED_ASSIGNMENTS, EMISSION_FACTORS, {
+  const outcome = emulateBackendCalculation('2026-06', ACTIVITY_DATA, SEED_ASSIGNMENTS, EMISSION_FACTORS, {
     calculatedAt: '2026-07-02T09:00:00.000Z',
     newId: () => `calc-seed-${++sequence}`,
   });

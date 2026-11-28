@@ -32,6 +32,7 @@ const ACTIVITY: ActivityDataResource = {
   organizationId: 1,
   emissionSourceId: 'src-1',
   sourceName: 'Natural gas boiler',
+  facilityName: 'Lima Production Plant',
   scope: EmissionScope.Scope1,
   period: '2026-10',
   quantity: 120.5,

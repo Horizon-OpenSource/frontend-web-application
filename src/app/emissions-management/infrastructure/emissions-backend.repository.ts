@@ -28,6 +28,7 @@ export interface ActivityDataResource {
   organizationId: number;
   emissionSourceId: string;
   sourceName: string;
+  facilityName: string;
   scope: EmissionScope;
   period: string;
   quantity: number;

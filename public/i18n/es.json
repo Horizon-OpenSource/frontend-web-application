@@ -260,7 +260,6 @@
     },
     "actions": {
       "calculate": "Calcular huella",
-      "clearResults": "Limpiar resultados",
       "resetDemo": "Restablecer datos de demostración",
       "close": "Cerrar"
     },
@@ -322,8 +321,8 @@
     },
     "messages": {
       "calculated": "Huella de carbono calculada.",
-      "cleared": "Resultados eliminados.",
-      "reset": "Datos de demostración restablecidos."
+      "loadFailed": "No se pudo cargar la información de huella de carbono. Inténtalo más tarde.",
+      "operationFailed": "No se pudo completar la operación. Inténtalo de nuevo."
     }
   },
   "analytics": {

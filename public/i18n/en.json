@@ -260,7 +260,6 @@
     },
     "actions": {
       "calculate": "Calculate footprint",
-      "clearResults": "Clear results",
       "resetDemo": "Reset demo data",
       "close": "Close"
     },
@@ -322,8 +321,8 @@
     },
     "messages": {
       "calculated": "Carbon footprint calculated.",
-      "cleared": "Results cleared.",
-      "reset": "Demo data restored."
+      "loadFailed": "The carbon footprint data could not be loaded. Try again later.",
+      "operationFailed": "The operation could not be completed. Try again."
     }
   },
   "analytics": {

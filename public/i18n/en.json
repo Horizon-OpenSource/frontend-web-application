@@ -230,7 +230,8 @@
       "maxLength": "Use at most {{count}} characters.",
       "facility": "Select a valid facility.",
       "scope": "Select an emission scope.",
-      "period": "Enter a valid month and year."
+      "period": "Enter a valid month and year.",
+      "noFacilities": "Your organization has no active sites. Register one in Organization > Sites before adding emission sources."
     },
     "messages": {
       "created": "Emission record created.",

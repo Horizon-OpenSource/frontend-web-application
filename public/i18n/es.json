@@ -230,7 +230,8 @@
       "maxLength": "Ingresa hasta {{count}} caracteres.",
       "facility": "Selecciona una sede válida.",
       "scope": "Selecciona un alcance de emisión.",
-      "period": "Ingresa un mes y año válidos."
+      "period": "Ingresa un mes y año válidos.",
+      "noFacilities": "Tu organización no tiene sedes activas. Registra una en Organización > Sedes antes de agregar fuentes de emisión."
     },
     "messages": {
       "created": "Registro de emisión creado.",

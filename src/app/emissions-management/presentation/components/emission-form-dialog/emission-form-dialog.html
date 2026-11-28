@@ -28,6 +28,9 @@
         <mat-error>{{ 'emissions.validation.facility' | translate }}</mat-error>
       }
     </mat-form-field>
+    @if (data.facilities.length === 0) {
+      <p class="no-facilities" role="status">{{ 'emissions.validation.noFacilities' | translate }}</p>
+    }
 
     <mat-form-field appearance="outline">
       <mat-label>{{ 'emissions.fields.scope' | translate }}</mat-label>

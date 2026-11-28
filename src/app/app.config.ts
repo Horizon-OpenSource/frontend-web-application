@@ -9,6 +9,8 @@ import { AnalyticsRepository } from './analytics-reports/domain/repository/analy
 import { AnalyticsBackendRepository } from './analytics-reports/infrastructure/analytics-backend.repository';
 import { OrganizationRepository } from './organization-management/domain/repository/organization.repository';
 import { OrganizationBackendRepository } from './organization-management/infrastructure/organization-backend.repository';
+import { EmissionsRepository } from './emissions-management/domain/repository/emissions.repository';
+import { EmissionsBackendRepository } from './emissions-management/infrastructure/emissions-backend.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,6 +20,7 @@ export const appConfig: ApplicationConfig = {
       provide: OrganizationRepository,
       useClass: OrganizationBackendRepository
     },
+    { provide: EmissionsRepository, useClass: EmissionsBackendRepository },
     provideRouter(routes),
     provideHttpClient(withXhr()),
     provideTranslateService({

@@ -470,7 +470,18 @@
       "ENVIRONMENTAL_ANALYST": "Environmental analyst",
       "SUSTAINABILITY_LEAD": "Sustainability lead",
       "OPERATIONS_MANAGER": "Operations manager"
-    }
+    },
+    "selectedPlan": "Selected plan",
+    "plans": {
+      "basic": "Basic",
+      "pro": "Pro",
+      "enterprise": "Enterprise"
+    },
+    "segments": {
+      "exporting": "Exporting company",
+      "industrial": "Industrial company"
+    },
+    "planNotice": "Academic prototype. No payment or subscription is activated."
   },
   "goals": {
     "eyebrow": "Goals and reduction plans",

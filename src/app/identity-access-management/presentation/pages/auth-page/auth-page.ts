@@ -62,7 +62,21 @@ export class AuthPage implements OnInit {
   protected password = '';
   protected confirmPassword = '';
 
-  private token = '';
+  protected readonly selectedPlan =
+      ['basic', 'pro', 'enterprise'].includes(
+        this.route.snapshot.queryParamMap.get('plan') ?? ''
+      )
+      ? this.route.snapshot.queryParamMap.get('plan')
+      : null;
+
+    protected readonly selectedSegment =
+      ['exporting', 'industrial'].includes(
+        this.route.snapshot.queryParamMap.get('segment') ?? ''
+      )
+      ? this.route.snapshot.queryParamMap.get('segment')
+      : null;
+
+    private token = '';
 
   async ngOnInit(): Promise<void> {
 
@@ -138,7 +152,12 @@ export class AuthPage implements OnInit {
             this.password
           );
 
-          await this.router.navigate(['/sign-in']);
+          await this.router.navigate(['/sign-in'], {
+      queryParams: {
+        plan: this.selectedPlan,
+        segment: this.selectedSegment
+      }
+    });
 
           break;
 

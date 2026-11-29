@@ -470,7 +470,18 @@
       "ENVIRONMENTAL_ANALYST": "Analista ambiental",
       "SUSTAINABILITY_LEAD": "Responsable de sostenibilidad",
       "OPERATIONS_MANAGER": "Gerente de operaciones"
-    }
+    },
+    "selectedPlan": "Plan seleccionado",
+    "plans": {
+      "basic": "Básico",
+      "pro": "Pro",
+      "enterprise": "Empresarial"
+    },
+    "segments": {
+      "exporting": "Empresa exportadora",
+      "industrial": "Empresa industrial"
+    },
+    "planNotice": "Prototipo académico. No se activa ningún pago ni suscripción."
   },
   "goals": {
     "eyebrow": "Metas y planes de reducción",

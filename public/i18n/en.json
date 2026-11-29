@@ -368,7 +368,8 @@
         "active": "Active",
         "achieved": "Achieved",
         "atRisk": "At risk"
-      }
+      },
+      "noProgress": "Progress unavailable until the carbon footprint is calculated"
     },
     "reports": {
       "title": "Reports",

@@ -368,7 +368,8 @@
         "active": "Activa",
         "achieved": "Cumplida",
         "atRisk": "En riesgo"
-      }
+      },
+      "noProgress": "Progreso no disponible hasta calcular la huella de carbono"
     },
     "reports": {
       "title": "Reportes",

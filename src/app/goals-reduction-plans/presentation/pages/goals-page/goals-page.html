@@ -1,0 +1,171 @@
+<section class="page-shell" aria-labelledby="goals-title">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">{{ 'goals.eyebrow' | translate }}</p>
+      <h1 id="goals-title">{{ 'goals.title' | translate }}</h1>
+      <p class="subtitle">{{ 'goals.subtitle' | translate }}</p>
+    </div>
+    <div class="header-actions">
+      <button mat-flat-button type="button" [disabled]="loadError()" (click)="openCreate()">
+        <mat-icon aria-hidden="true">add</mat-icon>{{ 'goals.actions.add' | translate }}
+      </button>
+    </div>
+  </header>
+
+  @if (loadError()) {
+    <div class="load-error" role="alert">
+      <h2>{{ 'goals.loadError.title' | translate }}</h2>
+      <p>{{ 'goals.loadError.message' | translate }}</p>
+      <button mat-button type="button" (click)="reload()">{{ 'goals.actions.retry' | translate }}</button>
+    </div>
+  } @else {
+    <div class="summary-grid" [attr.aria-label]="'goals.summary.label' | translate">
+      <article class="summary-card total"><span>{{ 'goals.summary.total' | translate }}</span><strong>{{ store.totalGoals() }}</strong></article>
+      <article class="summary-card active"><span>{{ 'goals.statuses.ACTIVE' | translate }}</span><strong>{{ store.activeCount() }}</strong></article>
+      <article class="summary-card at-risk"><span>{{ 'goals.statuses.AT_RISK' | translate }}</span><strong>{{ store.atRiskCount() }}</strong></article>
+      <article class="summary-card achieved"><span>{{ 'goals.statuses.ACHIEVED' | translate }}</span><strong>{{ store.achievedCount() }}</strong></article>
+    </div>
+
+    <div class="toolbar">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'goals.filters.status' | translate }}</mat-label>
+        <mat-select [value]="store.statusFilter()" (selectionChange)="store.setStatusFilter($event.value)">
+          <mat-option value="ALL">{{ 'goals.filters.all' | translate }}</mat-option>
+          @for (status of statuses; track status) {
+            <mat-option [value]="status">{{ ('goals.statuses.' + status) | translate }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <p role="status" aria-live="polite">{{ 'goals.results' | translate:{ count: store.filteredGoals().length } }}</p>
+    </div>
+
+    @if (!loading() && store.totalGoals() === 0) {
+      <div class="empty-state">
+        <mat-icon aria-hidden="true">track_changes</mat-icon>
+        <h3>{{ 'goals.empty.title' | translate }}</h3>
+        <p>{{ 'goals.empty.message' | translate }}</p>
+      </div>
+    }
+
+    <div class="goal-list">
+      @for (goal of store.filteredGoals(); track goal.id) {
+        <article class="goal-card" [attr.aria-labelledby]="'goal-' + goal.id">
+          <header class="goal-header">
+            <div>
+              <h2 [id]="'goal-' + goal.id">{{ goal.name }}</h2>
+              <div class="chips">
+                <mat-chip class="indicator">{{ ('goals.indicators.' + goal.indicator) | translate }}</mat-chip>
+                <mat-chip [class]="'status ' + goal.status.toLowerCase()">{{ ('goals.statuses.' + goal.status) | translate }}</mat-chip>
+              </div>
+            </div>
+            <button mat-icon-button type="button" [matMenuTriggerFor]="goalMenu"
+                    [attr.aria-label]="'goals.actions.moreNamed' | translate:{ name: goal.name }">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #goalMenu="matMenu">
+              <button mat-menu-item type="button" (click)="openEdit(goal)">
+                <mat-icon>edit</mat-icon><span>{{ 'goals.actions.edit' | translate }}</span>
+              </button>
+              @for (status of statuses; track status) {
+                <button mat-menu-item type="button" [disabled]="goal.status === status" (click)="updateStatus(goal, status)">
+                  <mat-icon>flag</mat-icon><span>{{ ('goals.actions.markAs.' + status) | translate }}</span>
+                </button>
+              }
+              <button mat-menu-item type="button" class="danger" (click)="confirmDeleteGoal(goal)">
+                <mat-icon>delete</mat-icon><span>{{ 'goals.actions.delete' | translate }}</span>
+              </button>
+            </mat-menu>
+          </header>
+
+          <dl class="goal-target">
+            <div><dt>{{ 'goals.fields.baseline' | translate }}</dt><dd>{{ goal.baselineValue | number:'1.0-2' }} kgCO₂e</dd></div>
+            <div><dt>{{ 'goals.fields.target' | translate }}</dt><dd>{{ goal.targetValue | number:'1.0-2' }} kgCO₂e</dd></div>
+            <div><dt>{{ 'goals.fields.targetDate' | translate }}</dt><dd>{{ goal.targetDate }}</dd></div>
+          </dl>
+
+          <section class="progress" [attr.aria-label]="'goals.progress.label' | translate">
+            @if (goal.progress; as progress) {
+              <div class="progress-heading">
+                <strong>{{ progress.percentage | number:'1.0-1' }}%</strong>
+                <span>{{ 'goals.progress.current' | translate:{ value: (progress.currentValue | number:'1.0-2'), period: progress.period } }}</span>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="progress.percentage"></mat-progress-bar>
+            } @else {
+              <p class="muted">{{ 'goals.progress.none' | translate }}</p>
+            }
+          </section>
+
+          <section class="plans">
+            <div class="plans-heading">
+              <h3>{{ 'goals.plans.title' | translate }}</h3>
+              <button mat-button type="button" (click)="openCreatePlan(goal)">
+                <mat-icon aria-hidden="true">add</mat-icon>{{ 'goals.actions.addPlan' | translate }}
+              </button>
+            </div>
+            @if (goal.plans.length === 0) {
+              <p class="muted">{{ 'goals.plans.empty' | translate }}</p>
+            }
+            @for (plan of goal.plans; track plan.id) {
+              <div class="plan">
+                <div class="plan-heading">
+                  <div>
+                    <strong>{{ plan.name }}</strong>
+                    @if (plan.responsible) { <span class="muted"> · {{ plan.responsible }}</span> }
+                    @if (plan.description) { <p class="muted">{{ plan.description }}</p> }
+                  </div>
+                  <div class="plan-actions">
+                    <span class="completion">
+                      @if (plan.completionPercentage !== null) {
+                        {{ 'goals.plans.completion' | translate:{ value: (plan.completionPercentage | number:'1.0-1') } }}
+                      } @else {
+                        {{ 'goals.plans.noInitiatives' | translate }}
+                      }
+                    </span>
+                    <button mat-icon-button type="button" (click)="openCreateInitiative(goal, plan)"
+                            [matTooltip]="'goals.actions.addInitiative' | translate"
+                            [attr.aria-label]="'goals.actions.addInitiative' | translate">
+                      <mat-icon>playlist_add</mat-icon>
+                    </button>
+                    <button mat-icon-button type="button" class="danger" (click)="confirmDeletePlan(goal, plan)"
+                            [matTooltip]="'goals.actions.deletePlan' | translate"
+                            [attr.aria-label]="'goals.actions.deletePlan' | translate">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </div>
+                </div>
+                @if (plan.initiatives.length) {
+                  <ul class="initiatives">
+                    @for (initiative of plan.initiatives; track initiative.id) {
+                      <li>
+                        <div>
+                          <span>{{ initiative.name }}</span>
+                          @if (initiative.expectedReduction !== null) {
+                            <span class="muted"> · {{ 'goals.initiatives.expected' | translate:{ value: (initiative.expectedReduction | number:'1.0-2') } }}</span>
+                          }
+                        </div>
+                        <div class="initiative-actions">
+                          <mat-form-field appearance="outline" class="status-select" subscriptSizing="dynamic">
+                            <mat-select [value]="initiative.status" [attr.aria-label]="'goals.fields.status' | translate"
+                                        (selectionChange)="updateInitiativeStatus(goal, plan, initiative, $event.value)">
+                              @for (status of initiativeStatuses; track status) {
+                                <mat-option [value]="status">{{ ('goals.initiativeStatuses.' + status) | translate }}</mat-option>
+                              }
+                            </mat-select>
+                          </mat-form-field>
+                          <button mat-icon-button type="button" class="danger" (click)="confirmDeleteInitiative(goal, plan, initiative)"
+                                  [attr.aria-label]="'goals.actions.deleteNamed' | translate:{ name: initiative.name }">
+                            <mat-icon>close</mat-icon>
+                          </button>
+                        </div>
+                      </li>
+                    }
+                  </ul>
+                }
+              </div>
+            }
+          </section>
+        </article>
+      }
+    </div>
+  }
+</section>

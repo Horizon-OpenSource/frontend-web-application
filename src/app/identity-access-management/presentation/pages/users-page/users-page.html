@@ -1,0 +1,153 @@
+<section class="users-page">
+
+  <header>
+    <h1>{{ 'iam.users' | translate }}</h1>
+    <p>{{ 'iam.usersSubtitle' | translate }}</p>
+  </header>
+
+  <article class="card">
+
+    <h2>{{ 'iam.inviteUser' | translate }}</h2>
+
+    <form
+      #invitationForm="ngForm"
+      (ngSubmit)="invite()"
+      class="invitation-form">
+
+      <div>
+
+        <label for="inviteEmail">
+          {{ 'iam.email' | translate }}
+        </label>
+
+        <input
+          id="inviteEmail"
+          name="email"
+          type="email"
+          [(ngModel)]="email"
+          email
+          required
+        />
+
+      </div>
+
+      <div>
+
+        <label for="inviteRole">
+          {{ 'iam.role' | translate }}
+        </label>
+
+        <select
+          id="inviteRole"
+          name="role"
+          [(ngModel)]="selectedRole">
+
+          @for (role of roles; track role) {
+            <option [ngValue]="role">
+              {{ 'iam.roles.' + role | translate }}
+            </option>
+          }
+
+        </select>
+
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="invitationForm.invalid || busy()">
+
+        {{ 'iam.sendInvitation' | translate }}
+
+      </button>
+
+    </form>
+
+  </article>
+
+  @if (error()) {
+    <p class="error" role="alert">
+      {{ error() | translate }}
+    </p>
+  }
+
+  @if (message()) {
+    <p class="success" role="status">
+      {{ message() | translate }}
+    </p>
+  }
+
+  <article class="card">
+
+    <h2>{{ 'iam.members' | translate }}</h2>
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>{{ 'iam.fullName' | translate }}</th>
+            <th>{{ 'iam.email' | translate }}</th>
+            <th>{{ 'iam.role' | translate }}</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (user of users(); track user.id) {
+
+            <tr>
+
+              <td>{{ user.fullName }}</td>
+
+              <td>{{ user.email }}</td>
+
+              <td>
+
+                @if (user.role === 'ADMIN') {
+
+                  {{ 'iam.roles.ADMIN' | translate }}
+
+                } @else {
+
+                  <select
+                    [attr.aria-label]="
+                      ('iam.role' | translate)
+                      + ': ' + user.fullName
+                    "
+                    [ngModel]="user.role"
+                    (ngModelChange)="changeRole(user, $event)"
+                    [disabled]="busy()">
+
+                    @for (role of roles; track role) {
+
+                      <option [ngValue]="role">
+                        {{ 'iam.roles.' + role | translate }}
+                      </option>
+                    }
+
+                  </select>
+                }
+
+              </td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="3">
+                {{ 'iam.noUsers' | translate }}
+              </td>
+            </tr>
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </article>
+
+</section>

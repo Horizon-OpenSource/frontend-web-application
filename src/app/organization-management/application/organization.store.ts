@@ -5,40 +5,54 @@ import {
   signal
 } from '@angular/core';
 
-import { Observable, forkJoin, tap } from 'rxjs';
+import {
+  Observable,
+  forkJoin,
+  tap
+} from 'rxjs';
 
-import { OrganizationApi } from '../infrastructure/organization-api';
+import {
+  OrganizationRepository
+} from '../domain/repository/organization.repository';
 
 import { Organization } from '../domain/model/organization.entity';
 import { OrganizationActivity } from '../domain/model/organization-activity.entity';
 import { Site } from '../domain/model/site.entity';
 import { BusinessUnit } from '../domain/model/business-unit.entity';
 
+/**
+ * Application store for Organization Management.
+ *
+ * @author Javier Tello Murga
+ */
 @Injectable({
   providedIn: 'root'
 })
 export class OrganizationStore {
 
-  private readonly organizationApi = inject(OrganizationApi);
+  private readonly organizationRepository =
+    inject(OrganizationRepository);
 
   private readonly organizationStorageKey =
     'ecotrack.currentOrganizationId';
 
-  readonly organization = signal<Organization | null>(null);
+  readonly organization =
+    signal<Organization | null>(null);
 
   readonly sites = signal<Site[]>([]);
 
-  readonly businessUnits = signal<BusinessUnit[]>([]);
+  readonly businessUnits =
+    signal<BusinessUnit[]>([]);
 
-  readonly activities = signal<OrganizationActivity[]>([]);
+  readonly activities =
+    signal<OrganizationActivity[]>([]);
 
   readonly loading = signal(false);
 
   readonly error = signal(false);
 
-  readonly currentOrganizationId = signal(
-    this.getStoredOrganizationId()
-  );
+  readonly currentOrganizationId =
+    signal(this.getStoredOrganizationId());
 
   readonly registeredSites = computed(
     () => this.sites().length
@@ -47,6 +61,8 @@ export class OrganizationStore {
   readonly registeredBusinessUnits = computed(
     () => this.businessUnits().length
   );
+
+  // Organization Overview
 
   loadOverview(
     organizationId: number = this.currentOrganizationId()
@@ -59,32 +75,34 @@ export class OrganizationStore {
 
     forkJoin({
       organization:
-        this.organizationApi.getOrganization(organizationId),
+        this.organizationRepository
+          .getOrganization(organizationId),
 
       sites:
-        this.organizationApi.getSites(organizationId),
+        this.organizationRepository
+          .getSites(organizationId),
 
       businessUnits:
-        this.organizationApi.getBusinessUnits(organizationId),
+        this.organizationRepository
+          .getBusinessUnits(organizationId),
 
       activities:
-        this.organizationApi.getActivities(organizationId)
+        this.organizationRepository
+          .getActivities(organizationId)
     }).subscribe({
+
       next: data => {
 
+        if (this.currentOrganizationId() !== organizationId) {
+          return;
+        }
+
         this.organization.set(data.organization);
-
         this.sites.set(data.sites);
-
         this.businessUnits.set(data.businessUnits);
 
         this.activities.set(
-          [...data.activities].sort(
-            (a, b) =>
-              b.occurredAt.localeCompare(
-                a.occurredAt
-              )
-          )
+          this.sortActivities(data.activities)
         );
 
         this.loading.set(false);
@@ -97,29 +115,63 @@ export class OrganizationStore {
     });
   }
 
+  // Organization Management
+
+  createOrganization(
+    organization: Omit<Organization, 'id'>
+  ): Observable<Organization> {
+
+    return this.organizationRepository
+      .createOrganization(organization)
+      .pipe(
+        tap(createdOrganization => {
+
+          this.setCurrentOrganizationId(
+            createdOrganization.id
+          );
+
+          this.organization.set(createdOrganization);
+
+          this.sites.set([]);
+          this.businessUnits.set([]);
+          this.activities.set([]);
+
+          this.loadActivities(
+            createdOrganization.id
+          );
+        })
+      );
+  }
+
   updateOrganization(
     changes: Partial<Organization>
   ): Observable<Organization> {
 
-    return this.organizationApi
+    const organizationId =
+      this.currentOrganizationId();
+
+    return this.organizationRepository
       .updateOrganization(
-        this.currentOrganizationId(),
+        organizationId,
         changes
       )
       .pipe(
         tap(updatedOrganization => {
 
+          if (this.currentOrganizationId() !== organizationId) {
+            return;
+          }
+
           this.organization.set(
             updatedOrganization
           );
 
-          this.registerActivity(
-            'ORGANIZATION_UPDATED',
-            'Updated organization information'
-          );
+          this.loadActivities(organizationId);
         })
       );
   }
+
+  // Site Management
 
   loadSites(
     organizationId: number = this.currentOrganizationId()
@@ -128,11 +180,16 @@ export class OrganizationStore {
     this.loading.set(true);
     this.error.set(false);
 
-    this.organizationApi
+    this.organizationRepository
       .getSites(organizationId)
       .subscribe({
+
         next: sites => {
-          this.sites.set(sites);
+
+          if (this.currentOrganizationId() === organizationId) {
+            this.sites.set(sites);
+          }
+
           this.loading.set(false);
         },
 
@@ -147,25 +204,94 @@ export class OrganizationStore {
     site: Omit<Site, 'id'>
   ): Observable<Site> {
 
-    return this.organizationApi
+    return this.organizationRepository
       .createSite(site)
       .pipe(
         tap(createdSite => {
 
+          if (
+            this.currentOrganizationId() !==
+            createdSite.organizationId
+          ) {
+            return;
+          }
+
           this.sites.update(
-            sites => [
-              ...sites,
-              createdSite
-            ]
+            sites => [...sites, createdSite]
           );
 
-          this.registerActivity(
-            'SITE_CREATED',
-            `Added new site: ${createdSite.name}`
+          this.loadActivities(
+            createdSite.organizationId
           );
         })
       );
   }
+
+  updateSite(
+    id: number,
+    changes: Partial<Site>
+  ): Observable<Site> {
+
+    const organizationId =
+      this.currentOrganizationId();
+
+    return this.organizationRepository
+      .updateSite(
+        id,
+        changes,
+        organizationId
+      )
+      .pipe(
+        tap(updatedSite => {
+
+          if (this.currentOrganizationId() !== organizationId) {
+            return;
+          }
+
+          this.sites.update(
+            sites => sites.map(
+              site => site.id === id
+                ? updatedSite
+                : site
+            )
+          );
+
+          this.loadActivities(organizationId);
+        })
+      );
+  }
+
+  deleteSite(
+    id: number
+  ): Observable<void> {
+
+    const organizationId =
+      this.currentOrganizationId();
+
+    return this.organizationRepository
+      .deleteSite(
+        id,
+        organizationId
+      )
+      .pipe(
+        tap(() => {
+
+          if (this.currentOrganizationId() !== organizationId) {
+            return;
+          }
+
+          this.sites.update(
+            sites => sites.filter(
+              site => site.id !== id
+            )
+          );
+
+          this.loadActivities(organizationId);
+        })
+      );
+  }
+
+  // Business Unit Management
 
   loadBusinessUnits(
     organizationId: number = this.currentOrganizationId()
@@ -174,12 +300,15 @@ export class OrganizationStore {
     this.loading.set(true);
     this.error.set(false);
 
-    this.organizationApi
+    this.organizationRepository
       .getBusinessUnits(organizationId)
       .subscribe({
+
         next: businessUnits => {
 
-          this.businessUnits.set(businessUnits);
+          if (this.currentOrganizationId() === organizationId) {
+            this.businessUnits.set(businessUnits);
+          }
 
           this.loading.set(false);
         },
@@ -195,53 +324,133 @@ export class OrganizationStore {
     businessUnit: Omit<BusinessUnit, 'id'>
   ): Observable<BusinessUnit> {
 
-    return this.organizationApi
-      .createBusinessUnit(
-        businessUnit
-      )
+    return this.organizationRepository
+      .createBusinessUnit(businessUnit)
       .pipe(
         tap(createdBusinessUnit => {
 
+          if (
+            this.currentOrganizationId() !==
+            createdBusinessUnit.organizationId
+          ) {
+            return;
+          }
+
           this.businessUnits.update(
-            units => [
-              ...units,
-              createdBusinessUnit
-            ]
+            units => [...units, createdBusinessUnit]
           );
 
-          this.registerActivity(
-            'BUSINESS_UNIT_CREATED',
-            `Added business unit: ${createdBusinessUnit.name}`
+          this.loadActivities(
+            createdBusinessUnit.organizationId
           );
         })
       );
   }
 
-  createOrganization(
-    organization: Omit<Organization, 'id'>
-  ): Observable<Organization> {
+  updateBusinessUnit(
+    id: number,
+    changes: Partial<BusinessUnit>
+  ): Observable<BusinessUnit> {
 
-    return this.organizationApi
-      .createOrganization(organization)
+    const organizationId =
+      this.currentOrganizationId();
+
+    return this.organizationRepository
+      .updateBusinessUnit(
+        id,
+        changes,
+        organizationId
+      )
       .pipe(
-        tap(createdOrganization => {
+        tap(updatedBusinessUnit => {
 
-          this.setCurrentOrganizationId(
-            createdOrganization.id
+          if (this.currentOrganizationId() !== organizationId) {
+            return;
+          }
+
+          this.businessUnits.update(
+            units => units.map(
+              unit => unit.id === id
+                ? updatedBusinessUnit
+                : unit
+            )
           );
 
-          this.organization.set(
-            createdOrganization
-          );
-
-          this.sites.set([]);
-
-          this.businessUnits.set([]);
-
-          this.activities.set([]);
+          this.loadActivities(organizationId);
         })
       );
   }
+
+  deleteBusinessUnit(
+    id: number
+  ): Observable<void> {
+
+    const organizationId =
+      this.currentOrganizationId();
+
+    return this.organizationRepository
+      .deleteBusinessUnit(
+        id,
+        organizationId
+      )
+      .pipe(
+        tap(() => {
+
+          if (this.currentOrganizationId() !== organizationId) {
+            return;
+          }
+
+          this.businessUnits.update(
+            units => units.filter(
+              unit => unit.id !== id
+            )
+          );
+
+          this.loadActivities(organizationId);
+        })
+      );
+  }
+
+  // Activity History
+
+  loadActivities(
+    organizationId: number = this.currentOrganizationId()
+  ): void {
+
+    this.organizationRepository
+      .getActivities(organizationId)
+      .subscribe({
+
+        next: activities => {
+
+          if (this.currentOrganizationId() === organizationId) {
+            this.activities.set(
+              this.sortActivities(activities)
+            );
+          }
+        },
+
+        error: error => {
+          console.error(
+            'Unable to load organization activities',
+            error
+          );
+        }
+      });
+  }
+
+  private sortActivities(
+    activities: OrganizationActivity[]
+  ): OrganizationActivity[] {
+
+    return [...activities].sort(
+      (a, b) =>
+        Date.parse(b.occurredAt) -
+        Date.parse(a.occurredAt)
+    );
+  }
+
+  // Organization Context
 
   private setCurrentOrganizationId(
     id: number
@@ -265,172 +474,6 @@ export class OrganizationStore {
 
     return Number.isInteger(organizationId)
     && organizationId > 0
-      ? organizationId
-      : 1;
-  }
-
-  updateSite(
-    id: number,
-    changes: Partial<Site>
-  ): Observable<Site> {
-
-    return this.organizationApi
-      .updateSite(id, changes)
-      .pipe(
-        tap(updatedSite => {
-
-          this.sites.update(
-            sites =>
-              sites.map(
-                site =>
-                  site.id === id
-                    ? updatedSite
-                    : site
-              )
-          );
-
-          this.registerActivity(
-            'SITE_UPDATED',
-            `Updated site: ${updatedSite.name}`
-          );
-        })
-      );
-  }
-
-
-  deleteSite(
-    id: number
-  ): Observable<void> {
-
-    const site =
-      this.sites()
-        .find(
-          item =>
-            item.id === id
-        );
-
-    return this.organizationApi
-      .deleteSite(id)
-      .pipe(
-        tap(() => {
-
-          this.sites.update(
-            sites =>
-              sites.filter(
-                item =>
-                  item.id !== id
-              )
-          );
-
-          this.registerActivity(
-            'SITE_DELETED',
-            `Deleted site: ${site?.name ?? id}`
-          );
-        })
-      );
-  }
-
-
-  updateBusinessUnit(
-    id: number,
-    changes: Partial<BusinessUnit>
-  ): Observable<BusinessUnit> {
-
-    return this.organizationApi
-      .updateBusinessUnit(
-        id,
-        changes
-      )
-      .pipe(
-        tap(updatedBusinessUnit => {
-
-          this.businessUnits.update(
-            units =>
-              units.map(
-                unit =>
-                  unit.id === id
-                    ? updatedBusinessUnit
-                    : unit
-              )
-          );
-
-          this.registerActivity(
-            'BUSINESS_UNIT_UPDATED',
-            `Updated business unit: ${updatedBusinessUnit.name}`
-          );
-        })
-      );
-  }
-
-
-  deleteBusinessUnit(
-    id: number
-  ): Observable<void> {
-
-    const businessUnit =
-      this.businessUnits()
-        .find(
-          unit =>
-            unit.id === id
-        );
-
-    return this.organizationApi
-      .deleteBusinessUnit(id)
-      .pipe(
-        tap(() => {
-
-          this.businessUnits.update(
-            units =>
-              units.filter(
-                unit =>
-                  unit.id !== id
-              )
-          );
-
-          this.registerActivity(
-            'BUSINESS_UNIT_DELETED',
-            `Deleted business unit: ${businessUnit?.name ?? id}`
-          );
-        })
-      );
-  }
-
-  private registerActivity(
-    type: string,
-    description: string
-  ): void {
-
-    this.organizationApi
-      .createActivity({
-        organizationId:
-          this.currentOrganizationId(),
-
-        type,
-
-        description,
-
-        occurredAt:
-          new Date().toISOString()
-      })
-      .subscribe({
-
-        next: activity => {
-
-          this.activities.update(
-            activities => [
-              activity,
-              ...activities
-            ]
-          );
-        },
-
-        error: error => {
-
-          console.error(
-            'Unable to register activity',
-            error
-          );
-        }
-      });
+      ? organizationId : 0;
   }
 }

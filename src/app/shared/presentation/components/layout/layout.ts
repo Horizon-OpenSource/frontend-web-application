@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { AuthService } from '../../../../identity-access-management/application/auth.service';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import {
@@ -47,4 +48,26 @@ import { LanguageSwitcher } from '../language-switcher/language-switcher';
   styleUrl: './layout.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class Layout {}
+export class Layout {
+
+  protected readonly auth =
+    inject(AuthService);
+
+  protected async logout(): Promise<void> {
+
+    try {
+
+      await this.auth.signOut();
+
+    } catch {
+
+      console.warn(
+        'Server-side session revocation could not be confirmed'
+      );
+
+    } finally {
+
+      window.location.assign('/sign-in');
+    }
+  }
+}

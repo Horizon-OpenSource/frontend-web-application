@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { FootprintStore } from '../../../application/footprint.store';
 import { FootprintRepository } from '../../../domain/repository/footprint.repository';
-import { MockFootprintRepository } from '../../../infrastructure/mock-footprint.repository';
+import { InMemoryFootprintRepository } from '../../../testing/in-memory-footprint.repository';
 import { FootprintPage } from './footprint-page';
 
 describe('FootprintPage', () => {
@@ -31,7 +31,7 @@ describe('FootprintPage', () => {
       providers: [
         provideTranslateService(),
         FootprintStore,
-        { provide: FootprintRepository, useClass: MockFootprintRepository },
+        { provide: FootprintRepository, useClass: InMemoryFootprintRepository },
       ],
     }).compileComponents();
 
@@ -98,7 +98,8 @@ describe('FootprintPage', () => {
   it('lists the previous calculations and shows an empty message when there are none (US-37)', async () => {
     expect(element.querySelector('app-calculation-history')?.textContent).toContain('2026-06');
 
-    button('carbonFootprint.actions.clearResults').click();
+    (TestBed.inject(FootprintRepository) as InMemoryFootprintRepository).clearCalculations();
+    await store.load();
     await settle();
 
     expect(element.querySelector('app-calculation-history')?.textContent).toContain(

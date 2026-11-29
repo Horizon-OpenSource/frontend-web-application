@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { FootprintRepository } from '../domain/repository/footprint.repository';
 import { FootprintScope } from '../domain/model/footprint-scope';
-import { MockFootprintRepository } from '../infrastructure/mock-footprint.repository';
+import { InMemoryFootprintRepository } from '../testing/in-memory-footprint.repository';
 import { FootprintStore } from './footprint.store';
 
 describe('FootprintStore', () => {
@@ -12,7 +12,7 @@ describe('FootprintStore', () => {
     TestBed.configureTestingModule({
       providers: [
         FootprintStore,
-        { provide: FootprintRepository, useClass: MockFootprintRepository },
+        { provide: FootprintRepository, useClass: InMemoryFootprintRepository },
       ],
     });
     store = TestBed.inject(FootprintStore);
@@ -153,22 +153,10 @@ describe('FootprintStore', () => {
     });
 
     it('is empty when no calculation exists', async () => {
-      await store.clearResults();
+      (TestBed.inject(FootprintRepository) as InMemoryFootprintRepository).clearCalculations();
+      await store.load();
 
       expect(store.history()).toEqual([]);
     });
-  });
-
-  it('restores the demonstration data', async () => {
-    store.selectPeriod('2026-08');
-    await store.calculate();
-    store.selectPeriod('2026-09');
-    await store.assignFactor('act-302', null);
-    expect(store.rows().find((row) => row.activity.id === 'act-302')?.issue).toBe('MISSING_FACTOR');
-
-    await store.resetDemoData();
-
-    expect(store.history().map((entry) => entry.period)).toEqual(['2026-06']);
-    expect(store.rows().find((row) => row.activity.id === 'act-302')?.issue).toBeNull();
   });
 });

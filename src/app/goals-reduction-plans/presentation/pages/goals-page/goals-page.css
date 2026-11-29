@@ -1,0 +1,51 @@
+:host { display: block; }
+.page-shell { max-width: 1440px; margin: 0 auto; }
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.eyebrow { color: #2e7d32; font-size: 12px; font-weight: 700; letter-spacing: .08em; margin: 0 0 6px; text-transform: uppercase; }
+h1 { color: #17324d; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0; }
+.subtitle { color: #607d8b; margin: 10px 0 0; }
+.header-actions button mat-icon { margin-right: 6px; }
+.summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+.summary-card { background: #fff; border: 1px solid #e2e8ea; border-left: 5px solid #607d8b; border-radius: 12px; box-shadow: 0 4px 14px rgba(23,50,77,.05); display: flex; flex-direction: column; gap: 8px; padding: 20px; }
+.summary-card span { color: #607d8b; font-weight: 600; }
+.summary-card strong { color: #17324d; font-size: 30px; }
+.summary-card.active { border-left-color: #1565c0; }
+.summary-card.at-risk { border-left-color: #e65100; }
+.summary-card.achieved { border-left-color: #2e7d32; }
+.toolbar { align-items: center; display: flex; gap: 16px; }
+.toolbar p { color: #78909c; }
+.goal-list { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); }
+.goal-card { background: #fff; border: 1px solid #e2e8ea; border-radius: 14px; box-shadow: 0 6px 18px rgba(23,50,77,.06); display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; }
+.goal-header { align-items: flex-start; display: flex; justify-content: space-between; gap: 12px; }
+.goal-header h2 { color: #17324d; font-size: 20px; margin: 0 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.indicator { background: #eceff1 !important; color: #37474f !important; }
+.status.active { background: #e3f2fd !important; color: #0d47a1 !important; }
+.status.at_risk { background: #fff3e0 !important; color: #a33b00 !important; }
+.status.achieved { background: #e8f5e9 !important; color: #1b5e20 !important; }
+.goal-target { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); margin: 0; }
+.goal-target dt { color: #78909c; font-size: 12px; text-transform: uppercase; }
+.goal-target dd { color: #263238; font-weight: 600; margin: 4px 0 0; }
+.progress-heading { align-items: baseline; display: flex; gap: 10px; margin-bottom: 8px; }
+.progress-heading strong { color: #2e7d32; font-size: 22px; }
+.progress-heading span, .muted { color: #78909c; font-size: 13px; }
+.plans { border-top: 1px solid #edf1f2; padding-top: 12px; }
+.plans-heading { align-items: center; display: flex; justify-content: space-between; }
+.plans-heading h3 { color: #37474f; font-size: 15px; margin: 0; }
+.plan { background: #f7f9fa; border-radius: 10px; margin-top: 10px; padding: 12px 14px; }
+.plan-heading { align-items: flex-start; display: flex; justify-content: space-between; gap: 12px; }
+.plan-heading p { margin: 4px 0 0; }
+.plan-actions { align-items: center; display: flex; gap: 4px; white-space: nowrap; }
+.completion { color: #2e7d32; font-size: 13px; font-weight: 600; margin-right: 6px; }
+.initiatives { list-style: none; margin: 10px 0 0; padding: 0; }
+.initiatives li { align-items: center; border-top: 1px solid #e2e8ea; display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.initiative-actions { align-items: center; display: flex; gap: 4px; }
+.status-select { width: 170px; }
+.danger { color: #b3261e; }
+.empty-state { color: #607d8b; padding: 56px 24px; text-align: center; }
+.empty-state mat-icon { font-size: 48px; height: 48px; width: 48px; }
+.empty-state h3 { color: #37474f; margin-bottom: 4px; }
+.load-error { background: #fff4f2; border: 1px solid #b3261e; border-radius: 12px; color: #641b16; padding: 20px 24px; }
+.load-error h2 { margin-top: 0; }
+@media (max-width: 1000px) { .summary-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .page-header { flex-direction: column; } .summary-grid, .goal-target { grid-template-columns: 1fr; } }

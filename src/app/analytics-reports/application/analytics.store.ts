@@ -31,8 +31,8 @@ import {
 } from '../domain/model/reporting-period.entity';
 
 import {
-  AnalyticsApiRepository
-} from '../infrastructure/analytics-api.repository';
+  AnalyticsRepository
+} from '../domain/repository/analytics.repository';
 
 import {
   ReportFileExporter
@@ -58,7 +58,7 @@ export const ALL_PERIODS =
 export class AnalyticsStore {
 
   private readonly repository =
-    inject(AnalyticsApiRepository);
+    inject(AnalyticsRepository);
 
   private readonly exporter =
     inject(ReportFileExporter);
@@ -239,10 +239,16 @@ export class AnalyticsStore {
 
 
     if (
-      this.selectedPeriodIdSignal()
+      periods.some(
+        period => period.id === this.selectedPeriodIdSignal()
+      )
     ) {
       return;
     }
+
+    this.selectedPeriodIdSignal.set('');
+    this.comparisonBaseIdSignal.set('');
+    this.comparisonTargetIdSignal.set('');
 
 
     const periodsWithData =
@@ -385,26 +391,39 @@ export class AnalyticsStore {
   }
 
 
-  downloadReport(
-    report: Report
-  ): ReportDownloadResult {
 
-    if (
-      !report.isDownloadable
-    ) {
+  async downloadReport(
+    report: Report
+  ): Promise<ReportDownloadResult> {
+
+    if (!report.isDownloadable) {
       return 'unavailable';
     }
 
+    try {
 
-    this.exporter.downloadCsv(
-      `${report.title}.csv`,
-      this.buildCsv(report)
-    );
+      const content =
+        this.repository.downloadReportCsv
+          ? await this.repository.downloadReportCsv(report.id)
+          : this.buildCsv(report);
 
+      this.exporter.downloadCsv(
+        `${report.title}.csv`,
+        content.replace(/^\uFEFF/, '')
+      );
 
-    return 'downloaded';
+      return 'downloaded';
+
+    } catch (error) {
+
+      console.error(
+        'Unable to download environmental report',
+        error
+      );
+
+      return 'unavailable';
+    }
   }
-
 
   private summaryFor(
     periodId: string
@@ -578,7 +597,7 @@ export class AnalyticsStore {
             goal => [
               goal.name,
               goal.targetReductionPercent,
-              goal.progressPercent,
+              goal.progressPercent ?? 'No data',
               goal.targetDate,
               goal.status
             ]

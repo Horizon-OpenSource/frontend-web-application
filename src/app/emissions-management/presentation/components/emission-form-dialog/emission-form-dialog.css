@@ -10,6 +10,12 @@
   grid-column: 1 / -1;
 }
 
+.origin-note {
+  color: #455a64;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
 @media (max-width: 720px) {
   .form-grid {
     grid-template-columns: 1fr;
@@ -19,4 +25,12 @@
   .full-width {
     grid-column: auto;
   }
+}
+
+.save-error { color: #b3261e; margin: 12px 24px; }
+
+.no-facilities {
+  margin: 0;
+  color: var(--mat-sys-error, #b3261e);
+  font-size: 0.875rem;
 }

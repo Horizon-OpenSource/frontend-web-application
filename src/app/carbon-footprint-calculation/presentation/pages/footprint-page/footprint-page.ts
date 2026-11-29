@@ -41,7 +41,7 @@ export class FootprintPage implements OnInit {
   protected readonly unit = CO2E_UNIT;
 
   ngOnInit(): void {
-    void this.store.load();
+    this.store.load().catch(() => this.notify('carbonFootprint.messages.loadFailed'));
   }
 
   protected onPeriodChange(period: string): void {
@@ -49,19 +49,20 @@ export class FootprintPage implements OnInit {
   }
 
   protected onFactorChange(change: FactorChange): void {
-    void this.store.assignFactor(change.activityDataId, change.factorId);
+    this.store
+      .assignFactor(change.activityDataId, change.factorId)
+      .catch(() => this.notify('carbonFootprint.messages.operationFailed'));
   }
 
   protected async calculate(): Promise<void> {
-    const outcome = await this.store.calculate();
-    if (outcome.status === 'COMPLETED') {
-      this.notify('carbonFootprint.messages.calculated');
+    try {
+      const outcome = await this.store.calculate();
+      if (outcome.status === 'COMPLETED') {
+        this.notify('carbonFootprint.messages.calculated');
+      }
+    } catch {
+      this.notify('carbonFootprint.messages.operationFailed');
     }
-  }
-
-  protected async clearResults(): Promise<void> {
-    await this.store.clearResults();
-    this.notify('carbonFootprint.messages.cleared');
   }
 
   private notify(key: string): void {

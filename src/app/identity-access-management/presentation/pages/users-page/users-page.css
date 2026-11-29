@@ -1,0 +1,113 @@
+.users-page {
+  display: grid;
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h1, h2 {
+  color: #234b35;
+}
+
+header p {
+  color: #52655a;
+}
+
+.card {
+  padding: 24px;
+  border: 1px solid #dce5df;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.invitation-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+}
+
+.invitation-form div {
+  display: grid;
+  gap: 8px;
+  flex: 1 1 200px;
+}
+
+label {
+  font-weight: 600;
+  font-size: .9rem;
+  color: #34483c;
+}
+
+input, select {
+  padding: 12px;
+  font: inherit;
+  color: #263d30;
+  border: 1px solid #b8c9bf;
+  background: #fff;
+  border-radius: 7px;
+  max-width: 100%;
+}
+
+button {
+  background: #237547;
+  color: #fff;
+  border: 0;
+  padding: 13px 20px;
+  border-radius: 7px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #31834e;
+  outline-offset: 3px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #e0e8e3;
+}
+
+th {
+  background: #f1f7f3;
+  color: #365944;
+}
+
+.error, .success {
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.error {
+  background: #fff0f0;
+  color: #a32121;
+}
+
+.success {
+  background: #eaf7ee;
+  color: #216c41;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 16px;
+  }
+}

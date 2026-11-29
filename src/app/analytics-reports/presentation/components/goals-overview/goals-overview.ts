@@ -22,24 +22,35 @@ import { GoalSnapshot } from '../../../domain/model/goal-snapshot.entity';
                   {{ 'analytics.goals.status.' + goal.status | translate }}
                 </span>
               </div>
-              <mat-progress-bar
-                mode="determinate"
-                [value]="goal.progressPercent"
-                [attr.aria-label]="
-                  'analytics.goals.progressLabel'
-                    | translate: { name: goal.name, value: goal.progressPercent }
-                "
-              />
-              <span class="goal-meta">
-                {{
-                  'analytics.goals.meta'
-                    | translate
-                      : {
-                          progress: goal.progressPercent,
-                          date: (goal.targetDate | date: 'dd/MM/yyyy' : 'UTC'),
-                        }
-                }}
-              </span>
+
+              @if (goal.progressPercent !== null) {
+                <mat-progress-bar
+                  mode="determinate"
+                  [value]="goal.progressPercent"
+                  [attr.aria-label]="
+      'analytics.goals.progressLabel'
+        | translate: {
+            name: goal.name,
+            value: goal.progressPercent
+          }
+    "
+                />
+
+                <span class="goal-meta">
+    {{
+                    'analytics.goals.meta'
+                      | translate: {
+                      progress: goal.progressPercent,
+                      date: (goal.targetDate | date: 'dd/MM/yyyy' : 'UTC')
+                    }
+                  }}
+  </span>
+              } @else {
+                <span class="goal-meta">
+    {{ 'analytics.goals.noProgress' | translate }}
+  </span>
+              }
+
             </li>
           }
         </ul>

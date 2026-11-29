@@ -1,0 +1,199 @@
+<section class="auth-shell">
+
+  <article class="auth-card">
+
+    <img
+      src="/images/ecotrack-logo.png"
+      alt="EcoTrack"
+      class="logo"
+    />
+
+    <h1>
+      {{ 'iam.pages.' + mode | translate }}
+    </h1>
+
+    <p class="subtitle">
+      {{ 'iam.subtitles.' + mode | translate }}
+    </p>
+
+    @if (mode === 'sign-up' && (selectedPlan || selectedSegment)) {
+    <p class="subtitle">
+      @if (selectedPlan) {
+        {{ 'iam.selectedPlan' | translate }}:
+        {{ 'iam.plans.' + selectedPlan | translate }}
+      }
+
+      @if (selectedSegment) {
+        {{ 'iam.segments.' + selectedSegment | translate }}
+      }
+    </p>
+
+    <small>{{ 'iam.planNotice' | translate }}</small>
+  }
+
+  <form #authForm="ngForm" (ngSubmit)="submit()">
+
+      @if (mode === 'sign-up') {
+
+        <label for="fullName">
+          {{ 'iam.fullName' | translate }}
+        </label>
+
+        <input
+          id="fullName"
+          name="fullName"
+          [(ngModel)]="fullName"
+          autocomplete="name"
+          maxlength="150"
+          required
+        />
+      }
+
+      @if (
+        mode === 'sign-in'
+        || mode === 'sign-up'
+        || mode === 'forgot-password'
+      ) {
+
+        <label for="email">
+          {{ 'iam.email' | translate }}
+        </label>
+
+        <input
+          id="email"
+          name="email"
+          type="email"
+          [(ngModel)]="email"
+          autocomplete="email"
+          maxlength="254"
+          email
+          required
+        />
+      }
+
+      @if (
+        mode === 'sign-in'
+        || mode === 'sign-up'
+        || mode === 'reset-password'
+      ) {
+
+        <label for="password">
+          {{ 'iam.password' | translate }}
+        </label>
+
+        <input
+          id="password"
+          name="password"
+          type="password"
+          [(ngModel)]="password"
+          [attr.autocomplete]="
+            mode === 'sign-in'
+              ? 'current-password'
+              : 'new-password'
+          "
+          [minlength]="mode === 'sign-in' ? 1 : 12"
+          maxlength="72"
+          required
+        />
+      }
+
+      @if (
+        mode === 'sign-up'
+        || mode === 'reset-password'
+      ) {
+
+        <small>
+          {{ 'iam.passwordHint' | translate }}
+        </small>
+
+        <label for="confirmPassword">
+          {{ 'iam.confirmPassword' | translate }}
+        </label>
+
+        <input
+          id="confirmPassword"
+          name="confirmPassword"
+          type="password"
+          [(ngModel)]="confirmPassword"
+          autocomplete="new-password"
+          required
+        />
+      }
+
+      @if (
+        mode === 'accept-invitation'
+        && auth.account()
+      ) {
+
+        <p class="account-email">
+          {{ auth.account()?.email }}
+        </p>
+      }
+
+      @if (error()) {
+        <p class="error" role="alert">
+          {{ error() | translate }}
+        </p>
+      }
+
+      @if (message()) {
+        <p class="success" role="status">
+          {{ message() | translate }}
+        </p>
+      }
+
+      <button
+        class="primary-button"
+        type="submit"
+        [disabled]="authForm.invalid || busy()">
+
+        {{
+          busy()
+            ? ('iam.processing' | translate)
+            : ('iam.actions.' + mode | translate)
+        }}
+
+      </button>
+
+    </form>
+
+    <nav class="auth-links">
+
+      @if (mode === 'sign-in') {
+
+        <a routerLink="/forgot-password">
+          {{ 'iam.pages.forgot-password' | translate }}
+        </a>
+
+        <a routerLink="/sign-up">
+          {{ 'iam.pages.sign-up' | translate }}
+        </a>
+
+      } @else {
+
+        <a routerLink="/sign-in">
+          {{ 'iam.pages.sign-in' | translate }}
+        </a>
+      }
+
+      @if (mode === 'accept-invitation') {
+
+        <a routerLink="/sign-up">
+          {{ 'iam.pages.sign-up' | translate }}
+        </a>
+
+        <button
+          type="button"
+          class="text-button"
+          (click)="cancelInvitation()">
+
+          {{ 'iam.cancelInvitation' | translate }}
+
+        </button>
+      }
+
+    </nav>
+
+  </article>
+
+</section>

@@ -1,0 +1,27 @@
+<section class="page-shell" aria-labelledby="data-integration-title">
+  <header class="page-header">
+    <p class="eyebrow">{{ 'dataIntegration.eyebrow' | translate }}</p>
+    <h1 id="data-integration-title">{{ 'dataIntegration.title' | translate }}</h1>
+    <p class="subtitle">{{ 'dataIntegration.subtitle' | translate }}</p>
+  </header>
+
+  @if (loadError()) {
+    <div class="load-error" role="alert">
+      <h2>{{ 'dataIntegration.loadError.title' | translate }}</h2>
+      <p>{{ 'dataIntegration.loadError.message' | translate }}</p>
+      <button mat-button type="button" (click)="reload()">{{ 'dataIntegration.actions.retry' | translate }}</button>
+    </div>
+  } @else {
+    <div class="tab-bar" role="tablist" [attr.aria-label]="'dataIntegration.title' | translate">
+      <button type="button" role="tab" id="tab-csv" aria-controls="panel-csv" [attr.aria-selected]="activeTab() === 'csv'"
+              [class.active]="activeTab() === 'csv'" (click)="activeTab.set('csv')">{{ 'dataIntegration.tabs.csv' | translate }}</button>
+      <button type="button" role="tab" id="tab-api-keys" aria-controls="panel-api-keys" [attr.aria-selected]="activeTab() === 'apiKeys'"
+              [class.active]="activeTab() === 'apiKeys'" (click)="activeTab.set('apiKeys')">{{ 'dataIntegration.tabs.apiKeys' | translate }}</button>
+    </div>
+    @if (activeTab() === 'csv') {
+      <div class="tab-body" role="tabpanel" id="panel-csv" aria-labelledby="tab-csv"><app-csv-import-panel /></div>
+    } @else {
+      <div class="tab-body" role="tabpanel" id="panel-api-keys" aria-labelledby="tab-api-keys"><app-api-keys-panel /></div>
+    }
+  }
+</section>

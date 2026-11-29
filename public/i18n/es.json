@@ -8,6 +8,7 @@
     "emissions": "Emisiones",
     "carbonFootprint": "Huella de carbono",
     "goals": "Metas",
+    "dataIntegration": "Integración de datos",
     "reports": "Reportes",
     "logout": "Salir"
   },
@@ -439,6 +440,130 @@
       "initiativeCreated": "Iniciativa ambiental registrada.",
       "initiativeUpdated": "Estado de la iniciativa actualizado.",
       "initiativeDeleted": "Iniciativa ambiental eliminada.",
+      "operationFailed": "No se pudo completar la operación. Inténtalo de nuevo."
+    }
+  },
+  "dataIntegration": {
+    "eyebrow": "Integración de datos",
+    "title": "Integración de datos",
+    "subtitle": "Importa datos de actividad desde archivos CSV y conecta sistemas externos de la empresa con API keys.",
+    "tabs": {
+      "csv": "Importar CSV",
+      "apiKeys": "API keys"
+    },
+    "upload": {
+      "title": "Importar desde archivo CSV",
+      "subtitle": "Sube un archivo CSV para registrar varios datos de actividad a la vez.",
+      "drop": "Arrastra y suelta tu archivo CSV aquí",
+      "limits": "o busca el archivo · .csv de hasta 1 MB",
+      "browse": "Buscar archivo",
+      "needFormat": "¿Necesitas el formato correcto?",
+      "template": "Descargar plantilla CSV",
+      "requiredColumns": "Columnas requeridas",
+      "columnsHelp": "Periodo como AAAA-MM y cantidad positiva. La plantilla ya incluye el identificador de cada fuente de emisión de tu organización."
+    },
+    "preview": {
+      "title": "Revisar importación",
+      "detected": "{{file}} · {{count}} filas detectadas",
+      "validRows": "{{count}} filas válidas",
+      "invalidRows": "{{count}} filas con errores",
+      "rowColumn": "Fila",
+      "row": "Fila {{row}}:",
+      "source": "Fuente de emisión",
+      "period": "Periodo",
+      "quantity": "Cantidad",
+      "unit": "Unidad",
+      "status": "Estado",
+      "valid": "Válida",
+      "skipNote": "Las filas con errores se omitirán. Corrígelas en tu archivo y vuelve a importarlo."
+    },
+    "result": {
+      "COMPLETED": "Importación completada",
+      "PARTIALLY_COMPLETED": "Importación completada con filas rechazadas",
+      "REJECTED": "No se importó ninguna fila",
+      "summary": "Se importaron {{accepted}} filas y se rechazaron {{rejected}} de {{file}}."
+    },
+    "history": {
+      "title": "Historial de importaciones",
+      "empty": "Aún no hay importaciones.",
+      "date": "Fecha",
+      "origin": "Archivo o sistema",
+      "channel": "Canal",
+      "status": "Estado",
+      "rows": "Filas importadas"
+    },
+    "channels": {
+      "CSV": "Archivo CSV",
+      "API": "Sistema externo"
+    },
+    "statuses": {
+      "COMPLETED": "Completada",
+      "PARTIALLY_COMPLETED": "Parcialmente completada",
+      "REJECTED": "Rechazada"
+    },
+    "issues": {
+      "columns": "La fila debe tener 4 columnas.",
+      "period": "El periodo debe tener el formato AAAA-MM.",
+      "quantity": "La cantidad debe ser un número positivo.",
+      "quantityDigits": "La cantidad tiene demasiados dígitos.",
+      "sourceRequired": "Falta la fuente de emisión.",
+      "sourceTooLong": "El identificador de la fuente es demasiado largo.",
+      "unitRequired": "Falta la unidad.",
+      "unitTooLong": "La unidad es demasiado larga.",
+      "sourceNotInOrganization": "La fuente de emisión no existe en tu organización.",
+      "duplicated": "Repite la fuente y el periodo de la fila {{row}}.",
+      "other": "{{message}}"
+    },
+    "apiKeys": {
+      "title": "API keys para sistemas externos",
+      "description": "Un sistema externo de la empresa (ERP, herramienta de BI) usa una API key para enviar o consultar los datos de actividad de tu organización.",
+      "name": "Nombre",
+      "namePlaceholder": "p. ej. ERP SAP",
+      "create": "Crear API key",
+      "empty": "Aún no hay API keys.",
+      "key": "Clave",
+      "createdAt": "Creada",
+      "lastUsedAt": "Último uso",
+      "neverUsed": "Nunca",
+      "status": "Estado",
+      "active": "Activa",
+      "revoked": "Revocada",
+      "issuedTitle": "API key creada: {{name}}",
+      "showOnce": "Copia la clave ahora. Por seguridad se guarda cifrada y no se volverá a mostrar.",
+      "usage": "Envíala en el header X-API-Key a /api/v1/external/activity-data.",
+      "copy": "Copiar",
+      "copied": "Copiada",
+      "revokeTitle": "Revocar API key",
+      "revokeMessage": "El sistema que usa {{name}} perderá el acceso de inmediato. Esta acción no se puede deshacer.",
+      "revokeNamed": "Revocar {{name}}"
+    },
+    "errors": {
+      "notCsv": "Selecciona un archivo con extensión .csv.",
+      "empty": "El archivo está vacío.",
+      "tooLarge": "El archivo pesa más de 1 MB.",
+      "structure": "El archivo no tiene la estructura requerida. La primera fila debe ser: emissionSourceId, period, quantity, unit.",
+      "previewFailed": "No se pudo validar el archivo. Inténtalo de nuevo."
+    },
+    "loadError": {
+      "title": "No se pudo cargar la integración de datos",
+      "message": "Revisa tu conexión e inténtalo de nuevo."
+    },
+    "validation": {
+      "required": "Este campo es obligatorio."
+    },
+    "actions": {
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "done": "Listo",
+      "retry": "Intentar de nuevo",
+      "revoke": "Revocar",
+      "importValid": "Importar {{count}} filas válidas",
+      "importAnother": "Importar otro archivo"
+    },
+    "messages": {
+      "keyRevoked": "API key revocada.",
+      "importFailed": "No se pudo importar el archivo. Inténtalo de nuevo.",
+      "templateFailed": "No se pudo generar la plantilla. Inténtalo de nuevo.",
       "operationFailed": "No se pudo completar la operación. Inténtalo de nuevo."
     }
   },

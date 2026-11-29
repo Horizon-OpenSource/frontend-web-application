@@ -1,0 +1,138 @@
+@if (store.lastImport(); as result) {
+  <section class="panel-card result" aria-labelledby="result-title" role="status">
+    <mat-icon class="result-icon" [class.partial]="result.status !== 'COMPLETED'" aria-hidden="true">
+      {{ result.status === 'COMPLETED' ? 'check_circle' : result.status === 'REJECTED' ? 'cancel' : 'error' }}
+    </mat-icon>
+    <h2 id="result-title">{{ ('dataIntegration.result.' + result.status) | translate }}</h2>
+    <p>{{ 'dataIntegration.result.summary' | translate:{ accepted: result.acceptedRows, rejected: result.rejectedRows, file: result.sourceName } }}</p>
+    @if (lastImportReasons().length) {
+      <ul class="rejected-list">
+        @for (line of lastImportReasons(); track line.rowNumber) {
+          <li>
+            <strong>{{ 'dataIntegration.preview.row' | translate:{ row: line.rowNumber } }}</strong>
+            @for (reason of line.reasons; track $index) { <span>{{ reason.key | translate:reason.params }}</span> }
+          </li>
+        }
+      </ul>
+    }
+    <button mat-flat-button type="button" (click)="startNewImport()">{{ 'dataIntegration.actions.importAnother' | translate }}</button>
+  </section>
+} @else if (store.preview(); as preview) {
+  <section class="panel-card" aria-labelledby="review-title">
+    <h2 id="review-title">{{ 'dataIntegration.preview.title' | translate }}</h2>
+    <p class="muted">{{ 'dataIntegration.preview.detected' | translate:{ file: preview.fileName, count: preview.totalRows } }}</p>
+    <div class="chips">
+      <span class="chip ok">{{ 'dataIntegration.preview.validRows' | translate:{ count: store.validRowCount() } }}</span>
+      @if (store.invalidRowCount()) {
+        <span class="chip error">{{ 'dataIntegration.preview.invalidRows' | translate:{ count: store.invalidRowCount() } }}</span>
+      }
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'dataIntegration.preview.rowColumn' | translate }}</th>
+            <th scope="col">{{ 'dataIntegration.preview.source' | translate }}</th>
+            <th scope="col">{{ 'dataIntegration.preview.period' | translate }}</th>
+            <th scope="col" class="number">{{ 'dataIntegration.preview.quantity' | translate }}</th>
+            <th scope="col">{{ 'dataIntegration.preview.unit' | translate }}</th>
+            <th scope="col">{{ 'dataIntegration.preview.status' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (line of reviewLines(); track line.rowNumber) {
+            @if (line.row; as row) {
+              <tr>
+                <td>{{ row.rowNumber }}</td>
+                <td>{{ row.sourceName }} <span class="muted small">· {{ row.facilityName }}</span></td>
+                <td>{{ row.period }}</td>
+                <td class="number">{{ row.quantity | number:'1.0-6' }}</td>
+                <td>{{ row.unit }}</td>
+                <td class="valid">{{ 'dataIntegration.preview.valid' | translate }}</td>
+              </tr>
+            } @else {
+              <tr class="invalid-row">
+                <td>{{ line.rowNumber }}</td>
+                <td colspan="4">—</td>
+                <td class="invalid">
+                  @for (reason of line.reasons; track $index) { <span class="reason">{{ reason.key | translate:reason.params }}</span> }
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (store.invalidRowCount()) {
+      <p class="muted small">{{ 'dataIntegration.preview.skipNote' | translate }}</p>
+    }
+    @if (busy()) { <mat-progress-bar mode="indeterminate"></mat-progress-bar> }
+    <div class="card-actions">
+      <button mat-button type="button" [disabled]="busy()" (click)="cancel()">{{ 'dataIntegration.actions.cancel' | translate }}</button>
+      <button mat-flat-button type="button" [disabled]="busy() || store.validRowCount() === 0" (click)="importRows()">
+        {{ 'dataIntegration.actions.importValid' | translate:{ count: store.validRowCount() } }}
+      </button>
+    </div>
+  </section>
+} @else {
+  <section class="panel-card" aria-labelledby="upload-title">
+    <h2 id="upload-title">{{ 'dataIntegration.upload.title' | translate }}</h2>
+    <p class="muted">{{ 'dataIntegration.upload.subtitle' | translate }}</p>
+    <div class="dropzone" [class.dragging]="dragging()" (dragover)="onDragOver($event)" (dragleave)="dragging.set(false)"
+         (drop)="onDrop($event)">
+      <mat-icon aria-hidden="true">upload_file</mat-icon>
+      <strong>{{ 'dataIntegration.upload.drop' | translate }}</strong>
+      <span class="muted small">{{ 'dataIntegration.upload.limits' | translate }}</span>
+      <button mat-stroked-button type="button" [disabled]="busy()" (click)="fileInput.click()">
+        {{ 'dataIntegration.upload.browse' | translate }}
+      </button>
+      <input #fileInput type="file" accept=".csv,text/csv" hidden (change)="onFileInput($event)"
+             [attr.aria-label]="'dataIntegration.upload.browse' | translate" />
+    </div>
+    @if (busy()) { <mat-progress-bar mode="indeterminate"></mat-progress-bar> }
+    @if (fileError(); as error) { <p class="form-error" role="alert">{{ error | translate }}</p> }
+    <p class="template">
+      {{ 'dataIntegration.upload.needFormat' | translate }}
+      <button mat-button type="button" (click)="downloadTemplate()">
+        <mat-icon aria-hidden="true">download</mat-icon>{{ 'dataIntegration.upload.template' | translate }}
+      </button>
+    </p>
+    <div class="columns-box">
+      <strong>{{ 'dataIntegration.upload.requiredColumns' | translate }}</strong>
+      <code>{{ columns.join(', ') }}</code>
+      <span class="muted small">{{ 'dataIntegration.upload.columnsHelp' | translate }}</span>
+    </div>
+  </section>
+}
+
+<section class="panel-card history" aria-labelledby="history-title">
+  <h2 id="history-title">{{ 'dataIntegration.history.title' | translate }}</h2>
+  @if (store.imports().length === 0) {
+    <p class="empty">{{ 'dataIntegration.history.empty' | translate }}</p>
+  } @else {
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'dataIntegration.history.date' | translate }}</th>
+            <th scope="col">{{ 'dataIntegration.history.origin' | translate }}</th>
+            <th scope="col">{{ 'dataIntegration.history.channel' | translate }}</th>
+            <th scope="col">{{ 'dataIntegration.history.status' | translate }}</th>
+            <th scope="col" class="number">{{ 'dataIntegration.history.rows' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (batch of store.imports(); track batch.id) {
+            <tr>
+              <td>{{ batch.importedAt | date:'short' }}</td>
+              <td>{{ batch.sourceName }}</td>
+              <td><span class="chip neutral">{{ ('dataIntegration.channels.' + batch.channel) | translate }}</span></td>
+              <td><span class="chip" [class]="'chip ' + batch.status.toLowerCase()">{{ ('dataIntegration.statuses.' + batch.status) | translate }}</span></td>
+              <td class="number">{{ batch.acceptedRows }} / {{ batch.totalRows }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

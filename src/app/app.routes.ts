@@ -69,6 +69,16 @@ export const routes: Routes = [
   },
 
   {
+    path: 'data-integration',
+    loadComponent: () =>
+      import(
+        './data-integration/presentation/pages/data-integration-page/data-integration-page'
+        ).then(
+        component => component.DataIntegrationPage
+      )
+  },
+
+  {
     path: 'dashboard',
     loadComponent: () =>
       import(

@@ -23,6 +23,7 @@ describe('AnalyticsBackendRepository', () => {
   beforeEach(() => {
 
     localStorage.clear();
+    localStorage.setItem('ecotrack.currentOrganizationId', '1');
 
     TestBed.configureTestingModule({
       providers: [
@@ -228,21 +229,14 @@ describe('AnalyticsBackendRepository', () => {
 
   // Organization Context
 
-  it('uses organization 1 when no organization is stored', async () => {
+  it('rejects requests without an organization context', async () => {
 
-    const pending = repository.getReports();
+    localStorage.removeItem('ecotrack.currentOrganizationId');
 
-    const request = http.expectOne(
-      req => req.url === `${BASE_URL}/reports`
-    );
+    await expect(repository.getReports())
+      .rejects.toThrow('Organization context is required');
 
-    expect(
-      request.request.params.get('organizationId')
-    ).toBe('1');
-
-    request.flush([]);
-
-    expect(await pending).toEqual([]);
+    http.expectNone(req => req.url === `${BASE_URL}/reports`);
   });
 
   // Reports History

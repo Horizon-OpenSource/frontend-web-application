@@ -280,9 +280,10 @@ export class AnalyticsBackendRepository extends AnalyticsRepository {
       )
     );
 
-    return Number.isInteger(organizationId)
-    && organizationId > 0
-      ? organizationId
-      : 1;
+    if (!Number.isInteger(organizationId) || organizationId <= 0) {
+      throw new Error('Organization context is required');
+    }
+
+    return organizationId;
   }
 }

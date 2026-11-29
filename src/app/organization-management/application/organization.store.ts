@@ -474,7 +474,6 @@ export class OrganizationStore {
 
     return Number.isInteger(organizationId)
     && organizationId > 0
-      ? organizationId
-      : 1;
+      ? organizationId : 0;
   }
 }

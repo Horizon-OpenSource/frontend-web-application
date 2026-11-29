@@ -420,5 +420,55 @@
   },
   "footer": {
     "copyright": "2026 Horizon. All rights reserved."
+  },
+  "iam": {
+    "pages": {
+      "sign-in": "Sign in",
+      "sign-up": "Create account",
+      "forgot-password": "Forgot password?",
+      "reset-password": "Reset password",
+      "accept-invitation": "Accept invitation"
+    },
+    "subtitles": {
+      "sign-in": "Access your environmental management workspace.",
+      "sign-up": "Create your EcoTrack account to get started.",
+      "forgot-password": "Enter your registered email address.",
+      "reset-password": "Choose a new password for your account.",
+      "accept-invitation": "Join your organization using the invited email address."
+    },
+    "actions": {
+      "sign-in": "Sign in",
+      "sign-up": "Create account",
+      "forgot-password": "Request recovery",
+      "reset-password": "Save new password",
+      "accept-invitation": "Accept invitation"
+    },
+    "fullName": "Full name",
+    "email": "Email address",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "passwordHint": "Use at least 12 characters.",
+    "passwordMismatch": "The passwords do not match.",
+    "processing": "Processing...",
+    "requestError": "The request could not be completed. Check your information and try again.",
+    "invalidToken": "The link is missing or invalid.",
+    "recoveryRequested": "If the account exists and email delivery is available, you will receive recovery instructions.",
+    "cancelInvitation": "Cancel invitation",
+    "users": "Users and permissions",
+    "usersSubtitle": "Manage access to your organization.",
+    "inviteUser": "Invite a user",
+    "role": "Role",
+    "sendInvitation": "Send invitation",
+    "invitationSent": "Invitation submitted to the email provider.",
+    "invitationError": "The invitation could not be sent. Check the email address and mail configuration.",
+    "members": "Organization members",
+    "roleUpdated": "User role updated.",
+    "noUsers": "No members available.",
+    "roles": {
+      "ADMIN": "Administrator",
+      "ENVIRONMENTAL_ANALYST": "Environmental analyst",
+      "SUSTAINABILITY_LEAD": "Sustainability lead",
+      "OPERATIONS_MANAGER": "Operations manager"
+    }
   }
 }

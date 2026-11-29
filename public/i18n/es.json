@@ -420,5 +420,55 @@
   },
   "footer": {
     "copyright": "2026 Horizon. Todos los derechos reservados."
+  },
+  "iam": {
+    "pages": {
+      "sign-in": "Iniciar sesión",
+      "sign-up": "Crear cuenta",
+      "forgot-password": "¿Olvidaste tu contraseña?",
+      "reset-password": "Restablecer contraseña",
+      "accept-invitation": "Aceptar invitación"
+    },
+    "subtitles": {
+      "sign-in": "Accede a tu espacio de gestión ambiental.",
+      "sign-up": "Crea tu cuenta de EcoTrack para comenzar.",
+      "forgot-password": "Ingresa tu correo electrónico registrado.",
+      "reset-password": "Elige una nueva contraseña para tu cuenta.",
+      "accept-invitation": "Únete a tu organización con el correo que recibió la invitación."
+    },
+    "actions": {
+      "sign-in": "Iniciar sesión",
+      "sign-up": "Crear cuenta",
+      "forgot-password": "Solicitar recuperación",
+      "reset-password": "Guardar contraseña",
+      "accept-invitation": "Aceptar invitación"
+    },
+    "fullName": "Nombre completo",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "passwordHint": "Utiliza al menos 12 caracteres.",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "processing": "Procesando...",
+    "requestError": "No se pudo completar la solicitud. Verifica tus datos e inténtalo nuevamente.",
+    "invalidToken": "El enlace no está disponible o es inválido.",
+    "recoveryRequested": "Si la cuenta existe y el servicio de correo está disponible, recibirás las instrucciones de recuperación.",
+    "cancelInvitation": "Cancelar invitación",
+    "users": "Usuarios y permisos",
+    "usersSubtitle": "Administra el acceso a tu organización.",
+    "inviteUser": "Invitar usuario",
+    "role": "Rol",
+    "sendInvitation": "Enviar invitación",
+    "invitationSent": "Invitación enviada al proveedor de correo.",
+    "invitationError": "No se pudo enviar la invitación. Verifica el correo y la configuración del servicio.",
+    "members": "Integrantes de la organización",
+    "roleUpdated": "Rol del usuario actualizado.",
+    "noUsers": "No hay integrantes disponibles.",
+    "roles": {
+      "ADMIN": "Administrador",
+      "ENVIRONMENTAL_ANALYST": "Analista ambiental",
+      "SUSTAINABILITY_LEAD": "Responsable de sostenibilidad",
+      "OPERATIONS_MANAGER": "Gerente de operaciones"
+    }
   }
 }

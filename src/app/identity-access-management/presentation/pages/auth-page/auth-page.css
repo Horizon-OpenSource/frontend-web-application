@@ -1,0 +1,143 @@
+:host {
+  display: block;
+}
+
+.auth-shell {
+  display: grid;
+  place-items: center;
+  padding: 40px 16px;
+  min-height: 65vh;
+}
+
+.auth-card {
+  box-sizing: border-box;
+  width: min(100%, 450px);
+  padding: 36px;
+  background: #ffffff;
+  border: 1px solid #dce5df;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 6%);
+}
+
+.logo {
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  margin: 0 auto 24px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  color: #214b35;
+  font-size: 1.7rem;
+  text-align: center;
+}
+
+.subtitle {
+  color: #53645b;
+  text-align: center;
+  margin-bottom: 26px;
+  line-height: 1.5;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  color: #263e31;
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  font: inherit;
+  border: 1px solid #b8c9bf;
+  border-radius: 8px;
+  background: #fff;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #31834e;
+  outline-offset: 3px;
+}
+
+small {
+  color: #59675e;
+  font-size: .8rem;
+}
+
+.primary-button {
+  border: 0;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 8px;
+  background: #237547;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.auth-links {
+  display: grid;
+  gap: 14px;
+  text-align: center;
+  margin-top: 24px;
+}
+
+.auth-links a,
+.text-button {
+  color: #216c41;
+  font-size: .9rem;
+}
+
+.text-button {
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.error,
+.success {
+  padding: 12px;
+  border-radius: 6px;
+  font-size: .875rem;
+}
+
+.error {
+  color: #a32121;
+  background: #fff1f1;
+}
+
+.success {
+  color: #216c41;
+  background: #eaf7ee;
+}
+
+.account-email {
+  color: #344e40;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .auth-card {
+    padding: 24px;
+  }
+
+  .auth-shell {
+    padding: 20px 8px;
+  }
+}

@@ -16,7 +16,22 @@
       {{ 'iam.subtitles.' + mode | translate }}
     </p>
 
-    <form #authForm="ngForm" (ngSubmit)="submit()">
+    @if (mode === 'sign-up' && (selectedPlan || selectedSegment)) {
+    <p class="subtitle">
+      @if (selectedPlan) {
+        {{ 'iam.selectedPlan' | translate }}:
+        {{ 'iam.plans.' + selectedPlan | translate }}
+      }
+
+      @if (selectedSegment) {
+        {{ 'iam.segments.' + selectedSegment | translate }}
+      }
+    </p>
+
+    <small>{{ 'iam.planNotice' | translate }}</small>
+  }
+
+  <form #authForm="ngForm" (ngSubmit)="submit()">
 
       @if (mode === 'sign-up') {
 

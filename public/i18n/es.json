@@ -325,6 +325,123 @@
       "operationFailed": "No se pudo completar la operación. Inténtalo de nuevo."
     }
   },
+  "goals": {
+    "eyebrow": "Metas y planes de reducción",
+    "title": "Metas de reducción",
+    "subtitle": "Define metas medibles de reducción de emisiones, planifica las acciones para alcanzarlas y sigue su avance.",
+    "results": "{{count}} metas encontradas",
+    "summary": {
+      "label": "Resumen de metas de reducción",
+      "total": "Total de metas"
+    },
+    "statuses": {
+      "ACTIVE": "Activa",
+      "AT_RISK": "En riesgo",
+      "ACHIEVED": "Cumplida"
+    },
+    "indicators": {
+      "TOTAL_EMISSIONS": "Emisiones totales",
+      "SCOPE_1": "Emisiones de alcance 1",
+      "SCOPE_2": "Emisiones de alcance 2",
+      "SCOPE_3": "Emisiones de alcance 3"
+    },
+    "initiativeStatuses": {
+      "PLANNED": "Planificada",
+      "IN_PROGRESS": "En curso",
+      "COMPLETED": "Completada"
+    },
+    "fields": {
+      "name": "Nombre",
+      "indicator": "Indicador",
+      "baseline": "Línea base",
+      "target": "Valor objetivo",
+      "targetDate": "Fecha objetivo",
+      "status": "Estado",
+      "description": "Descripción",
+      "responsible": "Responsable",
+      "expectedReduction": "Reducción esperada (opcional)"
+    },
+    "filters": {
+      "status": "Estado",
+      "all": "Todas"
+    },
+    "actions": {
+      "add": "Crear meta",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "retry": "Intentar de nuevo",
+      "addPlan": "Agregar plan",
+      "addInitiative": "Agregar iniciativa",
+      "deletePlan": "Eliminar plan",
+      "moreNamed": "Más acciones para {{name}}",
+      "deleteNamed": "Eliminar {{name}}",
+      "markAs": {
+        "ACTIVE": "Marcar como activa",
+        "AT_RISK": "Marcar en riesgo",
+        "ACHIEVED": "Marcar como cumplida"
+      }
+    },
+    "form": {
+      "createTitle": "Crear meta de reducción",
+      "editTitle": "Editar meta de reducción",
+      "baselineHint": "Emisiones del periodo de referencia"
+    },
+    "progress": {
+      "label": "Avance de la meta",
+      "current": "{{value}} kgCO₂e en {{period}}",
+      "none": "Aún no existe información de avance. Calcula la huella de carbono de un periodo para medirlo."
+    },
+    "plans": {
+      "title": "Planes de reducción",
+      "empty": "Esta meta aún no tiene planes de reducción.",
+      "createTitle": "Crear plan de reducción",
+      "forGoal": "Meta: {{name}}",
+      "completion": "{{value}}% completado",
+      "noInitiatives": "Sin iniciativas aún"
+    },
+    "initiatives": {
+      "createTitle": "Registrar iniciativa ambiental",
+      "forPlan": "Plan: {{name}}",
+      "expected": "reducción esperada −{{value}} kgCO₂e"
+    },
+    "delete": {
+      "goalTitle": "Eliminar meta de reducción",
+      "goalMessage": "¿Seguro que deseas eliminar {{name}}? También se eliminarán sus planes e iniciativas.",
+      "planTitle": "Eliminar plan de reducción",
+      "planMessage": "¿Seguro que deseas eliminar el plan {{name}} y sus iniciativas?",
+      "initiativeTitle": "Eliminar iniciativa",
+      "initiativeMessage": "¿Seguro que deseas eliminar {{name}}?"
+    },
+    "empty": {
+      "title": "Todavía no existen objetivos ambientales definidos",
+      "message": "Crea una meta para establecer un objetivo de reducción medible para tu organización."
+    },
+    "loadError": {
+      "title": "No se pudieron cargar las metas",
+      "message": "Revisa tu conexión e inténtalo de nuevo."
+    },
+    "validation": {
+      "required": "Este campo es obligatorio.",
+      "positive": "Ingresa un valor mayor que cero.",
+      "futureDate": "Ingresa una fecha futura.",
+      "targetBelowBaseline": "El valor objetivo debe ser menor que la línea base."
+    },
+    "messages": {
+      "created": "Meta de reducción creada.",
+      "updated": "Meta de reducción actualizada.",
+      "statusUpdated": "Estado de la meta actualizado.",
+      "deleted": "Meta de reducción eliminada.",
+      "planCreated": "Plan de reducción creado.",
+      "planDeleted": "Plan de reducción eliminado.",
+      "initiativeCreated": "Iniciativa ambiental registrada.",
+      "initiativeUpdated": "Estado de la iniciativa actualizado.",
+      "initiativeDeleted": "Iniciativa ambiental eliminada.",
+      "operationFailed": "No se pudo completar la operación. Inténtalo de nuevo."
+    }
+  },
   "analytics": {
     "units": {
       "tonnes": "t CO₂e"

@@ -325,6 +325,123 @@
       "operationFailed": "The operation could not be completed. Try again."
     }
   },
+  "goals": {
+    "eyebrow": "Goals and reduction plans",
+    "title": "Reduction goals",
+    "subtitle": "Define measurable emission reduction goals, plan the actions to reach them and follow their progress.",
+    "results": "{{count}} goals found",
+    "summary": {
+      "label": "Reduction goals summary",
+      "total": "Total goals"
+    },
+    "statuses": {
+      "ACTIVE": "Active",
+      "AT_RISK": "At risk",
+      "ACHIEVED": "Achieved"
+    },
+    "indicators": {
+      "TOTAL_EMISSIONS": "Total emissions",
+      "SCOPE_1": "Scope 1 emissions",
+      "SCOPE_2": "Scope 2 emissions",
+      "SCOPE_3": "Scope 3 emissions"
+    },
+    "initiativeStatuses": {
+      "PLANNED": "Planned",
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Completed"
+    },
+    "fields": {
+      "name": "Name",
+      "indicator": "Indicator",
+      "baseline": "Baseline",
+      "target": "Target",
+      "targetDate": "Target date",
+      "status": "Status",
+      "description": "Description",
+      "responsible": "Responsible",
+      "expectedReduction": "Expected reduction (optional)"
+    },
+    "filters": {
+      "status": "Status",
+      "all": "All"
+    },
+    "actions": {
+      "add": "Create goal",
+      "save": "Save",
+      "cancel": "Cancel",
+      "close": "Close",
+      "edit": "Edit",
+      "delete": "Delete",
+      "retry": "Try again",
+      "addPlan": "Add plan",
+      "addInitiative": "Add initiative",
+      "deletePlan": "Delete plan",
+      "moreNamed": "More actions for {{name}}",
+      "deleteNamed": "Delete {{name}}",
+      "markAs": {
+        "ACTIVE": "Mark as active",
+        "AT_RISK": "Mark as at risk",
+        "ACHIEVED": "Mark as achieved"
+      }
+    },
+    "form": {
+      "createTitle": "Create reduction goal",
+      "editTitle": "Edit reduction goal",
+      "baselineHint": "Emissions of the reference period"
+    },
+    "progress": {
+      "label": "Goal progress",
+      "current": "{{value}} kgCO₂e in {{period}}",
+      "none": "There is no progress information yet. Calculate the carbon footprint of a period to measure it."
+    },
+    "plans": {
+      "title": "Reduction plans",
+      "empty": "This goal has no reduction plans yet.",
+      "createTitle": "Create reduction plan",
+      "forGoal": "Goal: {{name}}",
+      "completion": "{{value}}% completed",
+      "noInitiatives": "No initiatives yet"
+    },
+    "initiatives": {
+      "createTitle": "Register environmental initiative",
+      "forPlan": "Plan: {{name}}",
+      "expected": "expected −{{value}} kgCO₂e"
+    },
+    "delete": {
+      "goalTitle": "Delete reduction goal",
+      "goalMessage": "Are you sure you want to delete {{name}}? Its plans and initiatives will also be deleted.",
+      "planTitle": "Delete reduction plan",
+      "planMessage": "Are you sure you want to delete the plan {{name}} and its initiatives?",
+      "initiativeTitle": "Delete initiative",
+      "initiativeMessage": "Are you sure you want to delete {{name}}?"
+    },
+    "empty": {
+      "title": "No environmental goals defined yet",
+      "message": "Create a goal to set a measurable reduction objective for your organization."
+    },
+    "loadError": {
+      "title": "The goals could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "validation": {
+      "required": "This field is required.",
+      "positive": "Enter a value greater than zero.",
+      "futureDate": "Enter a future date.",
+      "targetBelowBaseline": "The target must be lower than the baseline."
+    },
+    "messages": {
+      "created": "Reduction goal created.",
+      "updated": "Reduction goal updated.",
+      "statusUpdated": "Goal status updated.",
+      "deleted": "Reduction goal deleted.",
+      "planCreated": "Reduction plan created.",
+      "planDeleted": "Reduction plan deleted.",
+      "initiativeCreated": "Environmental initiative registered.",
+      "initiativeUpdated": "Initiative status updated.",
+      "initiativeDeleted": "Environmental initiative deleted.",
+      "operationFailed": "The operation could not be completed. Try again."
+    }
+  },
   "analytics": {
     "units": {
       "tonnes": "t CO₂e"

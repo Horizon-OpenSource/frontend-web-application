@@ -1,0 +1,4 @@
+.form-grid { display: grid; gap: 4px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 8px; }
+.full { grid-column: 1 / -1; }
+.form-error { color: #b3261e; font-weight: 500; margin: 0; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }

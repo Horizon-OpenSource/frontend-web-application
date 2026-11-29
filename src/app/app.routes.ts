@@ -59,6 +59,16 @@ export const routes: Routes = [
   },
 
   {
+    path: 'goals',
+    loadComponent: () =>
+      import(
+        './goals-reduction-plans/presentation/pages/goals-page/goals-page'
+        ).then(
+        component => component.GoalsPage
+      )
+  },
+
+  {
     path: 'dashboard',
     loadComponent: () =>
       import(

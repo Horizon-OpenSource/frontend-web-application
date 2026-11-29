@@ -99,6 +99,22 @@ export const routes: Routes = [
       import('./carbon-footprint-calculation/carbon-footprint.routes')
         .then(m => m.CARBON_FOOTPRINT_ROUTES)
   },
+
+  {
+    path: 'goals',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./goals-reduction-plans/presentation/pages/goals-page/goals-page')
+        .then(m => m.GoalsPage)
+  },
+  {
+    path: 'data-integration',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./data-integration/presentation/pages/data-integration-page/data-integration-page')
+        .then(m => m.DataIntegrationPage)
+  },
+
   {
     path: 'dashboard',
     canActivate: [authGuard],

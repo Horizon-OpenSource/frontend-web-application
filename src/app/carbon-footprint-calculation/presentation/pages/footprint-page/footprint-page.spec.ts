@@ -98,7 +98,8 @@ describe('FootprintPage', () => {
   it('lists the previous calculations and shows an empty message when there are none (US-37)', async () => {
     expect(element.querySelector('app-calculation-history')?.textContent).toContain('2026-06');
 
-    button('carbonFootprint.actions.clearResults').click();
+    (TestBed.inject(FootprintRepository) as InMemoryFootprintRepository).clearCalculations();
+    await store.load();
     await settle();
 
     expect(element.querySelector('app-calculation-history')?.textContent).toContain(

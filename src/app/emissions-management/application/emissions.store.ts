@@ -2,13 +2,15 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { EmissionRecord, EmissionRecordInput } from '../domain/model/emission-record.model';
 import { EmissionScope } from '../domain/model/emission-scope';
 import { forkJoin, Observable, tap } from 'rxjs';
-import { EmissionsApiRepository } from '../infrastructure/emissions-api.repository';
+import { EmissionsRepository } from '../domain/repository/emissions.repository';
+import { OrganizationContextService } from '../infrastructure/acl/organization-context.service';
 import { FacilityOption } from '../domain/model/emission-record.model';
 import { normalizeSearchText } from './search-text';
 
 @Injectable({ providedIn: 'root' })
 export class EmissionsStore {
-  private readonly repository = inject(EmissionsApiRepository);
+  private readonly repository = inject(EmissionsRepository);
+  private readonly organizationContext = inject(OrganizationContextService);
   private readonly recordsSignal = signal<EmissionRecord[]>([]);
   private readonly facilitiesSignal = signal<FacilityOption[]>([]);
   private readonly searchSignal = signal('');
@@ -61,7 +63,11 @@ export class EmissionsStore {
   readonly scope3Count = computed(() => this.countByScope(EmissionScope.Scope3));
 
   load(): Observable<{ records: EmissionRecord[]; facilities: FacilityOption[] }> {
-    return forkJoin({ records: this.repository.getAll(), facilities: this.repository.getFacilities() }).pipe(
+    const organizationId = this.organizationContext.currentOrganizationId();
+    return forkJoin({
+      records: this.repository.getAll(organizationId),
+      facilities: this.repository.getFacilities(organizationId)
+    }).pipe(
       tap(({ records, facilities }) => {
         this.recordsSignal.set(records);
         this.facilitiesSignal.set(facilities);
@@ -99,24 +105,34 @@ export class EmissionsStore {
   }
 
   create(input: EmissionRecordInput): Observable<EmissionRecord> {
-    return this.repository.create(input).pipe(tap(record => {
+    return this.repository.create(this.organizationContext.currentOrganizationId(), input).pipe(tap(record => {
       this.recordsSignal.update(records => [...records, record]);
       this.clearUnavailableFilters();
     }));
   }
 
   update(activityDataId: string, input: EmissionRecordInput): Observable<EmissionRecord> {
-    return this.repository.update(activityDataId, input).pipe(tap(updated => {
-      this.recordsSignal.update(records => records.map(record => record.activityData.id === activityDataId ? updated : record));
+    const current = this.findRecord(activityDataId);
+    return this.repository.update(this.organizationContext.currentOrganizationId(), current, input).pipe(tap(updated => {
+      // Other records of the same source show its updated details too.
+      this.recordsSignal.update(records => records.map(record => record.activityData.id === activityDataId
+        ? updated
+        : record.source.id === updated.source.id ? { ...record, source: updated.source } : record));
       this.clearUnavailableFilters();
     }));
   }
 
   delete(activityDataId: string): Observable<void> {
-    return this.repository.delete(activityDataId).pipe(tap(() => {
+    return this.repository.delete(this.findRecord(activityDataId)).pipe(tap(() => {
       this.recordsSignal.update(records => records.filter(record => record.activityData.id !== activityDataId));
       this.clearUnavailableFilters();
     }));
+  }
+
+  private findRecord(activityDataId: string): EmissionRecord {
+    const record = this.recordsSignal().find(item => item.activityData.id === activityDataId);
+    if (!record) throw new Error(`Emission record ${activityDataId} is not loaded.`);
+    return record;
   }
 
   private countByScope(scope: EmissionScope): number {

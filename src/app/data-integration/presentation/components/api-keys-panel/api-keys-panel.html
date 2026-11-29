@@ -1,0 +1,61 @@
+<section class="panel-card" aria-labelledby="api-keys-title">
+  <h2 id="api-keys-title">{{ 'dataIntegration.apiKeys.title' | translate }}</h2>
+  <p class="muted">{{ 'dataIntegration.apiKeys.description' | translate }}</p>
+  <div class="endpoint">
+    <code>POST / GET /api/v1/external/activity-data</code>
+    <code>X-API-Key: eco_…</code>
+  </div>
+
+  <form class="issue-form" [formGroup]="form" (ngSubmit)="issue()" novalidate>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'dataIntegration.apiKeys.name' | translate }}</mat-label>
+      <input matInput formControlName="name" maxlength="80" [placeholder]="'dataIntegration.apiKeys.namePlaceholder' | translate" />
+      @if (form.controls.name.invalid && form.controls.name.touched) {
+        <mat-error>{{ 'dataIntegration.validation.required' | translate }}</mat-error>
+      }
+    </mat-form-field>
+    <button mat-flat-button type="submit" [disabled]="saving()">
+      <mat-icon aria-hidden="true">vpn_key</mat-icon>{{ 'dataIntegration.apiKeys.create' | translate }}
+    </button>
+  </form>
+
+  @if (store.apiKeys().length === 0) {
+    <p class="empty">{{ 'dataIntegration.apiKeys.empty' | translate }}</p>
+  } @else {
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">{{ 'dataIntegration.apiKeys.name' | translate }}</th>
+          <th scope="col">{{ 'dataIntegration.apiKeys.key' | translate }}</th>
+          <th scope="col">{{ 'dataIntegration.apiKeys.createdAt' | translate }}</th>
+          <th scope="col">{{ 'dataIntegration.apiKeys.lastUsedAt' | translate }}</th>
+          <th scope="col">{{ 'dataIntegration.apiKeys.status' | translate }}</th>
+          <th scope="col"><span class="visually-hidden">{{ 'dataIntegration.actions.revoke' | translate }}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (apiKey of store.apiKeys(); track apiKey.id) {
+          <tr [class.revoked]="!apiKey.active">
+            <td>{{ apiKey.name }}</td>
+            <td><code>{{ apiKey.keyPrefix }}…</code></td>
+            <td>{{ apiKey.createdAt | date:'mediumDate' }}</td>
+            <td>{{ apiKey.lastUsedAt ? (apiKey.lastUsedAt | date:'short') : ('dataIntegration.apiKeys.neverUsed' | translate) }}</td>
+            <td>
+              <span class="chip" [class.ok]="apiKey.active" [class.off]="!apiKey.active">
+                {{ (apiKey.active ? 'dataIntegration.apiKeys.active' : 'dataIntegration.apiKeys.revoked') | translate }}
+              </span>
+            </td>
+            <td class="actions">
+              @if (apiKey.active) {
+                <button mat-button type="button" class="danger" (click)="confirmRevoke(apiKey)"
+                        [attr.aria-label]="'dataIntegration.apiKeys.revokeNamed' | translate:{ name: apiKey.name }">
+                  {{ 'dataIntegration.actions.revoke' | translate }}
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

@@ -28,3 +28,9 @@
 }
 
 .save-error { color: #b3261e; margin: 12px 24px; }
+
+.no-facilities {
+  margin: 0;
+  color: var(--mat-sys-error, #b3261e);
+  font-size: 0.875rem;
+}

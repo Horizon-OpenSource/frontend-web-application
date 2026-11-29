@@ -1,0 +1,22 @@
+:host { display: block; }
+.panel-card { background: #fff; border: 1px solid #e2e8ea; border-radius: 14px; box-shadow: 0 6px 18px rgba(23,50,77,.06); padding: 24px; }
+h2 { color: #17324d; font-size: 20px; margin: 0 0 4px; }
+.muted { color: #607d8b; margin: 0 0 12px; }
+.endpoint { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.endpoint code, td code { background: #f3f6f7; border-radius: 6px; color: #37474f; font-size: 13px; padding: 4px 8px; }
+.issue-form { align-items: flex-start; display: flex; flex-wrap: wrap; gap: 12px; }
+.issue-form mat-form-field { flex: 1 1 280px; max-width: 420px; }
+.issue-form button { margin-top: 8px; }
+.issue-form button mat-icon { margin-right: 6px; }
+.empty { color: #78909c; padding: 24px 0; text-align: center; }
+.data-table { border-collapse: collapse; width: 100%; }
+.data-table th { color: #607d8b; font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 10px 12px; text-align: left; text-transform: uppercase; }
+.data-table td { border-top: 1px solid #edf1f2; color: #263238; padding: 10px 12px; }
+.data-table tr.revoked td { color: #90a4ae; }
+.chip { border-radius: 999px; font-size: 12px; font-weight: 600; padding: 4px 10px; }
+.chip.ok { background: #e8f5e9; color: #1b5e20; }
+.chip.off { background: #eceff1; color: #546e7a; }
+.actions { text-align: right; }
+.danger { color: #b3261e; }
+.visually-hidden { clip: rect(0 0 0 0); height: 1px; overflow: hidden; position: absolute; width: 1px; }
+@media (max-width: 760px) { .data-table th:nth-child(3), .data-table td:nth-child(3), .data-table th:nth-child(4), .data-table td:nth-child(4) { display: none; } }

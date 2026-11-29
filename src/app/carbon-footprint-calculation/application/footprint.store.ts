@@ -4,11 +4,7 @@ import { CalculationOutcome } from '../domain/model/calculation-outcome.model';
 import { EmissionFactor } from '../domain/model/emission-factor.entity';
 import { FootprintCalculation } from '../domain/model/footprint-calculation.entity';
 import { FootprintRepository } from '../domain/repository/footprint.repository';
-import {
-  assessActivity,
-  calculateFootprint,
-  FactorAssignments,
-} from '../domain/service/footprint-calculator';
+import { assessActivity, FactorAssignments } from '../domain/service/footprint-calculator';
 import { buildHistory, summarizeByScope, totalOf } from '../domain/service/footprint-summary';
 import { ActivityFactorRow } from './activity-factor-row.model';
 
@@ -120,18 +116,12 @@ export class FootprintStore {
     this.outcomeSignal.set(null);
   }
 
+  /** The official calculation runs in the backend; the store only shows its outcome (US-34). */
   async calculate(): Promise<CalculationOutcome> {
     const period = this.periodSignal();
-    const outcome = calculateFootprint(
-      period,
-      this.activitySignal(),
-      this.assignmentSignal(),
-      this.factorSignal(),
-      { calculatedAt: new Date().toISOString(), newId: () => crypto.randomUUID() },
-    );
+    const outcome = await this.repository.calculate(period);
 
     if (outcome.status === 'COMPLETED') {
-      await this.repository.replaceCalculations(period, outcome.calculations);
       this.calculationSignal.update((current) => [
         ...current.filter((calculation) => calculation.period !== period),
         ...outcome.calculations,
@@ -140,17 +130,5 @@ export class FootprintStore {
 
     this.outcomeSignal.set(outcome);
     return outcome;
-  }
-
-  async clearResults(): Promise<void> {
-    await this.repository.clearCalculations();
-    this.calculationSignal.set([]);
-    this.outcomeSignal.set(null);
-  }
-
-  async resetDemoData(): Promise<void> {
-    await this.repository.reset();
-    this.outcomeSignal.set(null);
-    await this.load();
   }
 }

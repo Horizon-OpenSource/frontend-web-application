@@ -126,39 +126,64 @@ describe('AnalyticsStore', () => {
     });
   });
 
-  describe('US-28 report download', () => {
-    it('downloads an available report as a CSV file', () => {
-      const report = store.reports().find((item) => item.id === 'rep-1')!;
 
-      const result = store.downloadReport(report);
+  describe('US-28 report download', () => {
+
+    it('downloads an available report as a CSV file', async () => {
+
+      const report = store.reports().find(
+        item => item.id === 'rep-1'
+      )!;
+
+      const result = await store.downloadReport(report);
 
       expect(result).toBe('downloaded');
       expect(downloadCsv).toHaveBeenCalledTimes(1);
+
       const [fileName, content] = downloadCsv.mock.calls[0];
+
       expect(fileName).toBe('ecotrack-2026-01-period-report.csv');
       expect(content).toContain('EcoTrack environmental report');
       expect(content).toContain('Organization,Andina Export S.A.C.');
       expect(content).toContain('2026-01,2.5,12,No data,14.5');
     });
 
-    it('does not download an unavailable report', () => {
-      const report = store.reports().find((item) => item.id === 'rep-2')!;
+    it('does not download an unavailable report', async () => {
 
-      expect(store.downloadReport(report)).toBe('unavailable');
+      const report = store.reports().find(
+        item => item.id === 'rep-2'
+      )!;
+
+      const result = await store.downloadReport(report);
+
+      expect(result).toBe('unavailable');
       expect(downloadCsv).not.toHaveBeenCalled();
     });
 
     it('adds the goals to a consolidated report', async () => {
-      await store.generateReport('consolidated', '2026-02');
-      const consolidated = store.reports().find((item) => item.id === 'rep-new-1')!;
 
-      const result = store.downloadReport(consolidated);
+      await store.generateReport('consolidated', '2026-02');
+
+      const consolidated = store.reports().find(
+        item => item.id === 'rep-new-1'
+      )!;
+
+      const result = await store.downloadReport(consolidated);
 
       expect(result).toBe('downloaded');
+
       const [fileName, content] = downloadCsv.mock.calls[0];
+
       expect(fileName).toBe('ecotrack-ALL-consolidated-report.csv');
-      expect(content).toContain('Period,scope1 (t CO2e),scope2 (t CO2e),scope3 (t CO2e),Total (t CO2e)');
-      expect(content).toContain('Reduce Scope 2 emissions by 15 %');
+
+      expect(content).toContain(
+        'Period,scope1 (t CO2e),scope2 (t CO2e),scope3 (t CO2e),Total (t CO2e)'
+      );
+
+      expect(content).toContain(
+        'Reduce Scope 2 emissions by 15 %'
+      );
     });
+
   });
 });

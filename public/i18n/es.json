@@ -8,6 +8,7 @@
     "emissions": "Emisiones",
     "carbonFootprint": "Huella de carbono",
     "goals": "Metas",
+    "dataIntegration": "Integración de datos",
     "reports": "Reportes",
     "logout": "Salir"
   },
@@ -42,7 +43,7 @@
     },
     "errors": {
       "loadTitle": "No se pudo cargar la organización",
-      "loadDescription": "Verifica que el Mock API de EcoTrack se encuentre ejecutándose."
+      "loadDescription": "Verifica que el EcoTrack API se encuentre ejecutándose."
     },
     "sections": {
       "information": "Información de la organización",
@@ -230,7 +231,8 @@
       "maxLength": "Ingresa hasta {{count}} caracteres.",
       "facility": "Selecciona una sede válida.",
       "scope": "Selecciona un alcance de emisión.",
-      "period": "Ingresa un mes y año válidos."
+      "period": "Ingresa un mes y año válidos.",
+      "noFacilities": "Tu organización no tiene sedes activas. Registra una en Organización > Sedes antes de agregar fuentes de emisión."
     },
     "messages": {
       "created": "Registro de emisión creado.",
@@ -259,7 +261,6 @@
     },
     "actions": {
       "calculate": "Calcular huella",
-      "clearResults": "Limpiar resultados",
       "resetDemo": "Restablecer datos de demostración",
       "close": "Cerrar"
     },
@@ -321,8 +322,8 @@
     },
     "messages": {
       "calculated": "Huella de carbono calculada.",
-      "cleared": "Resultados eliminados.",
-      "reset": "Datos de demostración restablecidos."
+      "loadFailed": "No se pudo cargar la información de huella de carbono. Inténtalo más tarde.",
+      "operationFailed": "No se pudo completar la operación. Inténtalo de nuevo."
     }
   },
   "analytics": {
@@ -368,7 +369,8 @@
         "active": "Activa",
         "achieved": "Cumplida",
         "atRisk": "En riesgo"
-      }
+      },
+      "noProgress": "Progreso no disponible hasta calcular la huella de carbono"
     },
     "reports": {
       "title": "Reportes",
@@ -419,5 +421,296 @@
   },
   "footer": {
     "copyright": "2026 Horizon. Todos los derechos reservados."
+  },
+  "iam": {
+    "pages": {
+      "sign-in": "Iniciar sesión",
+      "sign-up": "Crear cuenta",
+      "forgot-password": "¿Olvidaste tu contraseña?",
+      "reset-password": "Restablecer contraseña",
+      "accept-invitation": "Aceptar invitación"
+    },
+    "subtitles": {
+      "sign-in": "Accede a tu espacio de gestión ambiental.",
+      "sign-up": "Crea tu cuenta de EcoTrack para comenzar.",
+      "forgot-password": "Ingresa tu correo electrónico registrado.",
+      "reset-password": "Elige una nueva contraseña para tu cuenta.",
+      "accept-invitation": "Únete a tu organización con el correo que recibió la invitación."
+    },
+    "actions": {
+      "sign-in": "Iniciar sesión",
+      "sign-up": "Crear cuenta",
+      "forgot-password": "Solicitar recuperación",
+      "reset-password": "Guardar contraseña",
+      "accept-invitation": "Aceptar invitación"
+    },
+    "fullName": "Nombre completo",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "passwordHint": "Utiliza al menos 12 caracteres.",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "processing": "Procesando...",
+    "requestError": "No se pudo completar la solicitud. Verifica tus datos e inténtalo nuevamente.",
+    "invalidToken": "El enlace no está disponible o es inválido.",
+    "recoveryRequested": "Si la cuenta existe y el servicio de correo está disponible, recibirás las instrucciones de recuperación.",
+    "cancelInvitation": "Cancelar invitación",
+    "users": "Usuarios y permisos",
+    "usersSubtitle": "Administra el acceso a tu organización.",
+    "inviteUser": "Invitar usuario",
+    "role": "Rol",
+    "sendInvitation": "Enviar invitación",
+    "invitationSent": "Invitación enviada al proveedor de correo.",
+    "invitationError": "No se pudo enviar la invitación. Verifica el correo y la configuración del servicio.",
+    "members": "Integrantes de la organización",
+    "roleUpdated": "Rol del usuario actualizado.",
+    "noUsers": "No hay integrantes disponibles.",
+    "roles": {
+      "ADMIN": "Administrador",
+      "ENVIRONMENTAL_ANALYST": "Analista ambiental",
+      "SUSTAINABILITY_LEAD": "Responsable de sostenibilidad",
+      "OPERATIONS_MANAGER": "Gerente de operaciones"
+    }
+  },
+  "goals": {
+    "eyebrow": "Metas y planes de reducción",
+    "title": "Metas de reducción",
+    "subtitle": "Define metas medibles de reducción de emisiones, planifica las acciones para alcanzarlas y sigue su avance.",
+    "results": "{{count}} metas encontradas",
+    "summary": {
+      "label": "Resumen de metas de reducción",
+      "total": "Total de metas"
+    },
+    "statuses": {
+      "ACTIVE": "Activa",
+      "AT_RISK": "En riesgo",
+      "ACHIEVED": "Cumplida"
+    },
+    "indicators": {
+      "TOTAL_EMISSIONS": "Emisiones totales",
+      "SCOPE_1": "Emisiones de alcance 1",
+      "SCOPE_2": "Emisiones de alcance 2",
+      "SCOPE_3": "Emisiones de alcance 3"
+    },
+    "initiativeStatuses": {
+      "PLANNED": "Planificada",
+      "IN_PROGRESS": "En curso",
+      "COMPLETED": "Completada"
+    },
+    "fields": {
+      "name": "Nombre",
+      "indicator": "Indicador",
+      "baseline": "Línea base",
+      "target": "Valor objetivo",
+      "targetDate": "Fecha objetivo",
+      "status": "Estado",
+      "description": "Descripción",
+      "responsible": "Responsable",
+      "expectedReduction": "Reducción esperada (opcional)"
+    },
+    "filters": {
+      "status": "Estado",
+      "all": "Todas"
+    },
+    "actions": {
+      "add": "Crear meta",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "retry": "Intentar de nuevo",
+      "addPlan": "Agregar plan",
+      "addInitiative": "Agregar iniciativa",
+      "deletePlan": "Eliminar plan",
+      "moreNamed": "Más acciones para {{name}}",
+      "deleteNamed": "Eliminar {{name}}",
+      "markAs": {
+        "ACTIVE": "Marcar como activa",
+        "AT_RISK": "Marcar en riesgo",
+        "ACHIEVED": "Marcar como cumplida"
+      }
+    },
+    "form": {
+      "createTitle": "Crear meta de reducción",
+      "editTitle": "Editar meta de reducción",
+      "baselineHint": "Emisiones del periodo de referencia"
+    },
+    "progress": {
+      "label": "Avance de la meta",
+      "current": "{{value}} kgCO₂e en {{period}}",
+      "none": "Aún no existe información de avance. Calcula la huella de carbono de un periodo para medirlo."
+    },
+    "plans": {
+      "title": "Planes de reducción",
+      "empty": "Esta meta aún no tiene planes de reducción.",
+      "createTitle": "Crear plan de reducción",
+      "forGoal": "Meta: {{name}}",
+      "completion": "{{value}}% completado",
+      "noInitiatives": "Sin iniciativas aún"
+    },
+    "initiatives": {
+      "createTitle": "Registrar iniciativa ambiental",
+      "forPlan": "Plan: {{name}}",
+      "expected": "reducción esperada −{{value}} kgCO₂e"
+    },
+    "delete": {
+      "goalTitle": "Eliminar meta de reducción",
+      "goalMessage": "¿Seguro que deseas eliminar {{name}}? También se eliminarán sus planes e iniciativas.",
+      "planTitle": "Eliminar plan de reducción",
+      "planMessage": "¿Seguro que deseas eliminar el plan {{name}} y sus iniciativas?",
+      "initiativeTitle": "Eliminar iniciativa",
+      "initiativeMessage": "¿Seguro que deseas eliminar {{name}}?"
+    },
+    "empty": {
+      "title": "Todavía no existen objetivos ambientales definidos",
+      "message": "Crea una meta para establecer un objetivo de reducción medible para tu organización."
+    },
+    "loadError": {
+      "title": "No se pudieron cargar las metas",
+      "message": "Revisa tu conexión e inténtalo de nuevo."
+    },
+    "validation": {
+      "required": "Este campo es obligatorio.",
+      "positive": "Ingresa un valor mayor que cero.",
+      "futureDate": "Ingresa una fecha futura.",
+      "targetBelowBaseline": "El valor objetivo debe ser menor que la línea base."
+    },
+    "messages": {
+      "created": "Meta de reducción creada.",
+      "updated": "Meta de reducción actualizada.",
+      "statusUpdated": "Estado de la meta actualizado.",
+      "deleted": "Meta de reducción eliminada.",
+      "planCreated": "Plan de reducción creado.",
+      "planDeleted": "Plan de reducción eliminado.",
+      "initiativeCreated": "Iniciativa ambiental registrada.",
+      "initiativeUpdated": "Estado de la iniciativa actualizado.",
+      "initiativeDeleted": "Iniciativa ambiental eliminada.",
+      "operationFailed": "No se pudo completar la operación. Inténtalo de nuevo."
+    }
+  },
+  "dataIntegration": {
+    "eyebrow": "Integración de datos",
+    "title": "Integración de datos",
+    "subtitle": "Importa datos de actividad desde archivos CSV y conecta sistemas externos de la empresa con API keys.",
+    "tabs": {
+      "csv": "Importar CSV",
+      "apiKeys": "API keys"
+    },
+    "upload": {
+      "title": "Importar desde archivo CSV",
+      "subtitle": "Sube un archivo CSV para registrar varios datos de actividad a la vez.",
+      "drop": "Arrastra y suelta tu archivo CSV aquí",
+      "limits": "o busca el archivo · .csv de hasta 1 MB",
+      "browse": "Buscar archivo",
+      "needFormat": "¿Necesitas el formato correcto?",
+      "template": "Descargar plantilla CSV",
+      "requiredColumns": "Columnas requeridas",
+      "columnsHelp": "Periodo como AAAA-MM y cantidad positiva. La plantilla ya incluye el identificador de cada fuente de emisión de tu organización."
+    },
+    "preview": {
+      "title": "Revisar importación",
+      "detected": "{{file}} · {{count}} filas detectadas",
+      "validRows": "{{count}} filas válidas",
+      "invalidRows": "{{count}} filas con errores",
+      "rowColumn": "Fila",
+      "row": "Fila {{row}}:",
+      "source": "Fuente de emisión",
+      "period": "Periodo",
+      "quantity": "Cantidad",
+      "unit": "Unidad",
+      "status": "Estado",
+      "valid": "Válida",
+      "skipNote": "Las filas con errores se omitirán. Corrígelas en tu archivo y vuelve a importarlo."
+    },
+    "result": {
+      "COMPLETED": "Importación completada",
+      "PARTIALLY_COMPLETED": "Importación completada con filas rechazadas",
+      "REJECTED": "No se importó ninguna fila",
+      "summary": "Se importaron {{accepted}} filas y se rechazaron {{rejected}} de {{file}}."
+    },
+    "history": {
+      "title": "Historial de importaciones",
+      "empty": "Aún no hay importaciones.",
+      "date": "Fecha",
+      "origin": "Archivo o sistema",
+      "channel": "Canal",
+      "status": "Estado",
+      "rows": "Filas importadas"
+    },
+    "channels": {
+      "CSV": "Archivo CSV",
+      "API": "Sistema externo"
+    },
+    "statuses": {
+      "COMPLETED": "Completada",
+      "PARTIALLY_COMPLETED": "Parcialmente completada",
+      "REJECTED": "Rechazada"
+    },
+    "issues": {
+      "columns": "La fila debe tener 4 columnas.",
+      "period": "El periodo debe tener el formato AAAA-MM.",
+      "quantity": "La cantidad debe ser un número positivo.",
+      "quantityDigits": "La cantidad tiene demasiados dígitos.",
+      "sourceRequired": "Falta la fuente de emisión.",
+      "sourceTooLong": "El identificador de la fuente es demasiado largo.",
+      "unitRequired": "Falta la unidad.",
+      "unitTooLong": "La unidad es demasiado larga.",
+      "sourceNotInOrganization": "La fuente de emisión no existe en tu organización.",
+      "duplicated": "Repite la fuente y el periodo de la fila {{row}}.",
+      "other": "{{message}}"
+    },
+    "apiKeys": {
+      "title": "API keys para sistemas externos",
+      "description": "Un sistema externo de la empresa (ERP, herramienta de BI) usa una API key para enviar o consultar los datos de actividad de tu organización.",
+      "name": "Nombre",
+      "namePlaceholder": "p. ej. ERP SAP",
+      "create": "Crear API key",
+      "empty": "Aún no hay API keys.",
+      "key": "Clave",
+      "createdAt": "Creada",
+      "lastUsedAt": "Último uso",
+      "neverUsed": "Nunca",
+      "status": "Estado",
+      "active": "Activa",
+      "revoked": "Revocada",
+      "issuedTitle": "API key creada: {{name}}",
+      "showOnce": "Copia la clave ahora. Por seguridad se guarda cifrada y no se volverá a mostrar.",
+      "usage": "Envíala en el header X-API-Key a /api/v1/external/activity-data.",
+      "copy": "Copiar",
+      "copied": "Copiada",
+      "revokeTitle": "Revocar API key",
+      "revokeMessage": "El sistema que usa {{name}} perderá el acceso de inmediato. Esta acción no se puede deshacer.",
+      "revokeNamed": "Revocar {{name}}"
+    },
+    "errors": {
+      "notCsv": "Selecciona un archivo con extensión .csv.",
+      "empty": "El archivo está vacío.",
+      "tooLarge": "El archivo pesa más de 1 MB.",
+      "structure": "El archivo no tiene la estructura requerida. La primera fila debe ser: emissionSourceId, period, quantity, unit.",
+      "previewFailed": "No se pudo validar el archivo. Inténtalo de nuevo."
+    },
+    "loadError": {
+      "title": "No se pudo cargar la integración de datos",
+      "message": "Revisa tu conexión e inténtalo de nuevo."
+    },
+    "validation": {
+      "required": "Este campo es obligatorio."
+    },
+    "actions": {
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "done": "Listo",
+      "retry": "Intentar de nuevo",
+      "revoke": "Revocar",
+      "importValid": "Importar {{count}} filas válidas",
+      "importAnother": "Importar otro archivo"
+    },
+    "messages": {
+      "keyRevoked": "API key revocada.",
+      "importFailed": "No se pudo importar el archivo. Inténtalo de nuevo.",
+      "templateFailed": "No se pudo generar la plantilla. Inténtalo de nuevo.",
+      "operationFailed": "No se pudo completar la operación. Inténtalo de nuevo."
+    }
   }
 }

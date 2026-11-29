@@ -1,104 +1,208 @@
-
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, switchMap } from 'rxjs';
 
-import { BACKEND_API_BASE_URL } from '../../shared/infrastructure/api/api.config';
+import {
+  BACKEND_API_BASE_URL
+} from '../../shared/infrastructure/api/api.config';
 
-import { OrganizationRepository } from '../domain/repository/organization.repository';
-import { OrganizationApi } from './organization-api';
+import {
+  OrganizationRepository
+} from '../domain/repository/organization.repository';
 
 import { Organization } from '../domain/model/organization.entity';
 import { Site } from '../domain/model/site.entity';
 import { BusinessUnit } from '../domain/model/business-unit.entity';
 import { OrganizationActivity } from '../domain/model/organization-activity.entity';
 
+/**
+ * Spring Boot repository adapter for Organization Management.
+ *
+ * @author Javier Tello Murga
+ */
 @Injectable({ providedIn: 'root' })
-export class OrganizationBackendRepository extends OrganizationRepository {
+export class OrganizationBackendRepository
+  extends OrganizationRepository {
 
   private readonly http = inject(HttpClient);
-  private readonly mockApi = inject(OrganizationApi);
 
   private readonly baseUrl =
     `${BACKEND_API_BASE_URL}/organizations`;
 
-  // Spring Boot: US-06
+  // Organization Management
+
   createOrganization(
     organization: Omit<Organization, 'id'>
   ): Observable<Organization> {
+
     return this.http.post<Organization>(
       this.baseUrl,
       organization
     );
   }
 
-  // Spring Boot: US-09
-  getOrganization(id: number): Observable<Organization> {
+  getOrganization(
+    id: number
+  ): Observable<Organization> {
+
     return this.http.get<Organization>(
       `${this.baseUrl}/${id}`
     );
   }
 
-  // Spring Boot: US-10
   updateOrganization(
     id: number,
     changes: Partial<Organization>
   ): Observable<Organization> {
+
     return this.http.patch<Organization>(
       `${this.baseUrl}/${id}`,
       changes
     );
   }
 
-  // Mock API: sedes, pendientes de migrar
-  getSites(organizationId: number): Observable<Site[]> {
-    return this.mockApi.getSites(organizationId);
+  // Site Management
+
+  getSites(
+    organizationId: number
+  ): Observable<Site[]> {
+
+    return this.http.get<Site[]>(
+      `${this.baseUrl}/${organizationId}/sites`
+    );
   }
 
-  createSite(site: Omit<Site, 'id'>): Observable<Site> {
-    return this.mockApi.createSite(site);
+  createSite(
+    site: Omit<Site, 'id'>
+  ): Observable<Site> {
+
+    const request = {
+      name: site.name,
+      location: site.location,
+      active: site.active
+    };
+
+    return this.http.post<Site>(
+      `${this.baseUrl}/${site.organizationId}/sites`,
+      request
+    );
   }
 
-  updateSite(id: number, changes: Partial<Site>): Observable<Site> {
-    return this.mockApi.updateSite(id, changes);
+  updateSite(
+    id: number,
+    changes: Partial<Site>,
+    organizationId: number
+  ): Observable<Site> {
+
+    const url =
+      `${this.baseUrl}/${organizationId}/sites/${id}`;
+
+    return this.http.get<Site>(url).pipe(
+      switchMap(current => {
+
+        const request = {
+          name: changes.name ?? current.name,
+          location: changes.location ?? current.location,
+          active: changes.active ?? current.active
+        };
+
+        return this.http.put<Site>(
+          url,
+          request
+        );
+      })
+    );
   }
 
-  deleteSite(id: number): Observable<void> {
-    return this.mockApi.deleteSite(id);
+  deleteSite(
+    id: number,
+    organizationId: number
+  ): Observable<void> {
+
+    return this.http.delete<void>(
+      `${this.baseUrl}/${organizationId}/sites/${id}`
+    );
   }
 
-  // Mock API: unidades de negocio
-  getBusinessUnits(organizationId: number): Observable<BusinessUnit[]> {
-    return this.mockApi.getBusinessUnits(organizationId);
+  // Business Unit Management
+
+  getBusinessUnits(
+    organizationId: number
+  ): Observable<BusinessUnit[]> {
+
+    return this.http.get<BusinessUnit[]>(
+      `${this.baseUrl}/${organizationId}/business-units`
+    );
   }
 
   createBusinessUnit(
     unit: Omit<BusinessUnit, 'id'>
   ): Observable<BusinessUnit> {
-    return this.mockApi.createBusinessUnit(unit);
+
+    const request = {
+      siteId: unit.siteId,
+      name: unit.name,
+      code: unit.code,
+      responsible: unit.responsible,
+      description: unit.description,
+      active: unit.active
+    };
+
+    return this.http.post<BusinessUnit>(
+      `${this.baseUrl}/${unit.organizationId}/business-units`,
+      request
+    );
   }
 
   updateBusinessUnit(
     id: number,
-    changes: Partial<BusinessUnit>
+    changes: Partial<BusinessUnit>,
+    organizationId: number
   ): Observable<BusinessUnit> {
-    return this.mockApi.updateBusinessUnit(id, changes);
+
+    const url =
+      `${this.baseUrl}/${organizationId}/business-units/${id}`;
+
+    return this.http.get<BusinessUnit>(url).pipe(
+      switchMap(current => {
+
+        const request = {
+          siteId: changes.siteId ?? current.siteId,
+          name: changes.name ?? current.name,
+          code: changes.code ?? current.code,
+          responsible:
+            changes.responsible ?? current.responsible,
+          description:
+            changes.description ?? current.description,
+          active: changes.active ?? current.active
+        };
+
+        return this.http.put<BusinessUnit>(
+          url,
+          request
+        );
+      })
+    );
   }
 
-  deleteBusinessUnit(id: number): Observable<void> {
-    return this.mockApi.deleteBusinessUnit(id);
+  deleteBusinessUnit(
+    id: number,
+    organizationId: number
+  ): Observable<void> {
+
+    return this.http.delete<void>(
+      `${this.baseUrl}/${organizationId}/business-units/${id}`
+    );
   }
 
-  // Mock API: historial de actividades
+  // Organization Activity History
+
   getActivities(
     organizationId: number
   ): Observable<OrganizationActivity[]> {
-    return this.mockApi.getActivities(organizationId);
-  }
 
-  createActivity(
-    activity: Omit<OrganizationActivity, 'id'>
-  ): Observable<OrganizationActivity> {
-    return this.mockApi.createActivity(activity);
+    return this.http.get<OrganizationActivity[]>(
+      `${this.baseUrl}/${organizationId}/activities`
+    );
   }
 }

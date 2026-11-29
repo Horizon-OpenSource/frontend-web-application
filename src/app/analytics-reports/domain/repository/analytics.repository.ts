@@ -18,4 +18,5 @@ export abstract class AnalyticsRepository {
     periodId: string,
     totalTonnesCo2e: number,
   ): Promise<Report>;
+  downloadReportCsv?(reportId: string): Promise<string>;
 }

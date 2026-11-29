@@ -7,17 +7,14 @@ import { OrganizationActivity } from '../model/organization-activity.entity';
 
 /**
  * Repository contract for Organization Management.
+ *
  * @author Javier Tello Murga
  */
 export abstract class OrganizationRepository {
 
-  abstract getOrganization(id: number): Observable<Organization>;
-
-  abstract getSites(organizationId: number): Observable<Site[]>;
-
-  abstract getBusinessUnits(organizationId: number): Observable<BusinessUnit[]>;
-
-  abstract getActivities(organizationId: number): Observable<OrganizationActivity[]>;
+  abstract getOrganization(
+    id: number
+  ): Observable<Organization>;
 
   abstract createOrganization(
     organization: Omit<Organization, 'id'>
@@ -28,14 +25,28 @@ export abstract class OrganizationRepository {
     changes: Partial<Organization>
   ): Observable<Organization>;
 
-  abstract createSite(site: Omit<Site, 'id'>): Observable<Site>;
+  abstract getSites(
+    organizationId: number
+  ): Observable<Site[]>;
+
+  abstract createSite(
+    site: Omit<Site, 'id'>
+  ): Observable<Site>;
 
   abstract updateSite(
     id: number,
-    changes: Partial<Site>
+    changes: Partial<Site>,
+    organizationId: number
   ): Observable<Site>;
 
-  abstract deleteSite(id: number): Observable<void>;
+  abstract deleteSite(
+    id: number,
+    organizationId: number
+  ): Observable<void>;
+
+  abstract getBusinessUnits(
+    organizationId: number
+  ): Observable<BusinessUnit[]>;
 
   abstract createBusinessUnit(
     unit: Omit<BusinessUnit, 'id'>
@@ -43,12 +54,16 @@ export abstract class OrganizationRepository {
 
   abstract updateBusinessUnit(
     id: number,
-    changes: Partial<BusinessUnit>
+    changes: Partial<BusinessUnit>,
+    organizationId: number
   ): Observable<BusinessUnit>;
 
-  abstract deleteBusinessUnit(id: number): Observable<void>;
+  abstract deleteBusinessUnit(
+    id: number,
+    organizationId: number
+  ): Observable<void>;
 
-  abstract createActivity(
-    activity: Omit<OrganizationActivity, 'id'>
-  ): Observable<OrganizationActivity>;
+  abstract getActivities(
+    organizationId: number
+  ): Observable<OrganizationActivity[]>;
 }

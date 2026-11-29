@@ -3,7 +3,7 @@
   <mat-sidenav
     class="sidenav"
     mode="side"
-    [opened]="true"
+    [opened]="!!auth.account()?.organizationId"
     [fixedInViewport]="true">
 
     <div class="sidebar-container">
@@ -43,15 +43,40 @@
           <span matListItemTitle>{{ 'navigation.goals' | translate }}</span>
         </a>
 
+
+        <a mat-list-item routerLink="/data-integration" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>upload_file</mat-icon>
+          <span matListItemTitle>{{ 'navigation.dataIntegration' | translate }}</span>
+        </a>
+
         <a mat-list-item routerLink="/reports" routerLinkActive="active-link">
           <mat-icon matListItemIcon>description</mat-icon>
           <span matListItemTitle>{{ 'navigation.reports' | translate }}</span>
         </a>
 
+              @if (auth.account()?.role === 'ADMIN') {
+
+          <a
+            mat-list-item
+            routerLink="/users"
+            routerLinkActive="active-link">
+
+            <mat-icon matListItemIcon>
+              group
+            </mat-icon>
+
+            <span matListItemTitle>
+              {{ 'iam.users' | translate }}
+            </span>
+
+          </a>
+
+        }
+
       </mat-nav-list>
 
       <div class="sidebar-bottom">
-        <button mat-button class="logout-button" type="button">
+        <button mat-button class="logout-button" type="button" (click)="logout()">
           <mat-icon>logout</mat-icon>
           <span>{{ 'navigation.logout' | translate }}</span>
         </button>
@@ -70,6 +95,18 @@
       </span>
 
       <span class="spacer"></span>
+
+      @if (auth.account()) {
+        <span class="account-name">
+          {{ auth.account()?.fullName }}
+        </span>
+
+        @if (!auth.account()?.organizationId) {
+          <button mat-button type="button" (click)="logout()">
+            {{ 'navigation.logout' | translate }}
+          </button>
+        }
+      }
 
       <app-language-switcher />
 

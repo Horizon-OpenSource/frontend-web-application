@@ -84,12 +84,16 @@ export class ReportsPage implements OnInit {
       });
   }
 
-  protected download(report: Report): void {
-    const result = this.store.downloadReport(report);
+
+  protected async download(report: Report): Promise<void> {
+
+    const result =
+      await this.store.downloadReport(report);
+
     this.notify(
       result === 'downloaded'
         ? 'analytics.reports.messages.downloaded'
-        : 'analytics.reports.messages.unavailable',
+        : 'analytics.reports.messages.unavailable'
     );
   }
 

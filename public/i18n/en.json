@@ -8,6 +8,7 @@
     "emissions": "Emissions",
     "carbonFootprint": "Carbon Footprint",
     "goals": "Goals",
+    "dataIntegration": "Data Integration",
     "reports": "Reports",
     "logout": "Log out"
   },
@@ -42,7 +43,7 @@
     },
     "errors": {
       "loadTitle": "Unable to load organization",
-      "loadDescription": "Verify that the EcoTrack Mock API is running."
+      "loadDescription": "Verify that the EcoTrack API is running."
     },
     "sections": {
       "information": "Organization Information",
@@ -230,7 +231,8 @@
       "maxLength": "Use at most {{count}} characters.",
       "facility": "Select a valid facility.",
       "scope": "Select an emission scope.",
-      "period": "Enter a valid month and year."
+      "period": "Enter a valid month and year.",
+      "noFacilities": "Your organization has no active sites. Register one in Organization > Sites before adding emission sources."
     },
     "messages": {
       "created": "Emission record created.",
@@ -259,7 +261,6 @@
     },
     "actions": {
       "calculate": "Calculate footprint",
-      "clearResults": "Clear results",
       "resetDemo": "Reset demo data",
       "close": "Close"
     },
@@ -321,8 +322,8 @@
     },
     "messages": {
       "calculated": "Carbon footprint calculated.",
-      "cleared": "Results cleared.",
-      "reset": "Demo data restored."
+      "loadFailed": "The carbon footprint data could not be loaded. Try again later.",
+      "operationFailed": "The operation could not be completed. Try again."
     }
   },
   "analytics": {
@@ -368,7 +369,8 @@
         "active": "Active",
         "achieved": "Achieved",
         "atRisk": "At risk"
-      }
+      },
+      "noProgress": "Progress unavailable until the carbon footprint is calculated"
     },
     "reports": {
       "title": "Reports",
@@ -419,5 +421,296 @@
   },
   "footer": {
     "copyright": "2026 Horizon. All rights reserved."
+  },
+  "iam": {
+    "pages": {
+      "sign-in": "Sign in",
+      "sign-up": "Create account",
+      "forgot-password": "Forgot password?",
+      "reset-password": "Reset password",
+      "accept-invitation": "Accept invitation"
+    },
+    "subtitles": {
+      "sign-in": "Access your environmental management workspace.",
+      "sign-up": "Create your EcoTrack account to get started.",
+      "forgot-password": "Enter your registered email address.",
+      "reset-password": "Choose a new password for your account.",
+      "accept-invitation": "Join your organization using the invited email address."
+    },
+    "actions": {
+      "sign-in": "Sign in",
+      "sign-up": "Create account",
+      "forgot-password": "Request recovery",
+      "reset-password": "Save new password",
+      "accept-invitation": "Accept invitation"
+    },
+    "fullName": "Full name",
+    "email": "Email address",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "passwordHint": "Use at least 12 characters.",
+    "passwordMismatch": "The passwords do not match.",
+    "processing": "Processing...",
+    "requestError": "The request could not be completed. Check your information and try again.",
+    "invalidToken": "The link is missing or invalid.",
+    "recoveryRequested": "If the account exists and email delivery is available, you will receive recovery instructions.",
+    "cancelInvitation": "Cancel invitation",
+    "users": "Users and permissions",
+    "usersSubtitle": "Manage access to your organization.",
+    "inviteUser": "Invite a user",
+    "role": "Role",
+    "sendInvitation": "Send invitation",
+    "invitationSent": "Invitation submitted to the email provider.",
+    "invitationError": "The invitation could not be sent. Check the email address and mail configuration.",
+    "members": "Organization members",
+    "roleUpdated": "User role updated.",
+    "noUsers": "No members available.",
+    "roles": {
+      "ADMIN": "Administrator",
+      "ENVIRONMENTAL_ANALYST": "Environmental analyst",
+      "SUSTAINABILITY_LEAD": "Sustainability lead",
+      "OPERATIONS_MANAGER": "Operations manager"
+    }
+  },
+  "goals": {
+    "eyebrow": "Goals and reduction plans",
+    "title": "Reduction goals",
+    "subtitle": "Define measurable emission reduction goals, plan the actions to reach them and follow their progress.",
+    "results": "{{count}} goals found",
+    "summary": {
+      "label": "Reduction goals summary",
+      "total": "Total goals"
+    },
+    "statuses": {
+      "ACTIVE": "Active",
+      "AT_RISK": "At risk",
+      "ACHIEVED": "Achieved"
+    },
+    "indicators": {
+      "TOTAL_EMISSIONS": "Total emissions",
+      "SCOPE_1": "Scope 1 emissions",
+      "SCOPE_2": "Scope 2 emissions",
+      "SCOPE_3": "Scope 3 emissions"
+    },
+    "initiativeStatuses": {
+      "PLANNED": "Planned",
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Completed"
+    },
+    "fields": {
+      "name": "Name",
+      "indicator": "Indicator",
+      "baseline": "Baseline",
+      "target": "Target",
+      "targetDate": "Target date",
+      "status": "Status",
+      "description": "Description",
+      "responsible": "Responsible",
+      "expectedReduction": "Expected reduction (optional)"
+    },
+    "filters": {
+      "status": "Status",
+      "all": "All"
+    },
+    "actions": {
+      "add": "Create goal",
+      "save": "Save",
+      "cancel": "Cancel",
+      "close": "Close",
+      "edit": "Edit",
+      "delete": "Delete",
+      "retry": "Try again",
+      "addPlan": "Add plan",
+      "addInitiative": "Add initiative",
+      "deletePlan": "Delete plan",
+      "moreNamed": "More actions for {{name}}",
+      "deleteNamed": "Delete {{name}}",
+      "markAs": {
+        "ACTIVE": "Mark as active",
+        "AT_RISK": "Mark as at risk",
+        "ACHIEVED": "Mark as achieved"
+      }
+    },
+    "form": {
+      "createTitle": "Create reduction goal",
+      "editTitle": "Edit reduction goal",
+      "baselineHint": "Emissions of the reference period"
+    },
+    "progress": {
+      "label": "Goal progress",
+      "current": "{{value}} kgCO₂e in {{period}}",
+      "none": "There is no progress information yet. Calculate the carbon footprint of a period to measure it."
+    },
+    "plans": {
+      "title": "Reduction plans",
+      "empty": "This goal has no reduction plans yet.",
+      "createTitle": "Create reduction plan",
+      "forGoal": "Goal: {{name}}",
+      "completion": "{{value}}% completed",
+      "noInitiatives": "No initiatives yet"
+    },
+    "initiatives": {
+      "createTitle": "Register environmental initiative",
+      "forPlan": "Plan: {{name}}",
+      "expected": "expected −{{value}} kgCO₂e"
+    },
+    "delete": {
+      "goalTitle": "Delete reduction goal",
+      "goalMessage": "Are you sure you want to delete {{name}}? Its plans and initiatives will also be deleted.",
+      "planTitle": "Delete reduction plan",
+      "planMessage": "Are you sure you want to delete the plan {{name}} and its initiatives?",
+      "initiativeTitle": "Delete initiative",
+      "initiativeMessage": "Are you sure you want to delete {{name}}?"
+    },
+    "empty": {
+      "title": "No environmental goals defined yet",
+      "message": "Create a goal to set a measurable reduction objective for your organization."
+    },
+    "loadError": {
+      "title": "The goals could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "validation": {
+      "required": "This field is required.",
+      "positive": "Enter a value greater than zero.",
+      "futureDate": "Enter a future date.",
+      "targetBelowBaseline": "The target must be lower than the baseline."
+    },
+    "messages": {
+      "created": "Reduction goal created.",
+      "updated": "Reduction goal updated.",
+      "statusUpdated": "Goal status updated.",
+      "deleted": "Reduction goal deleted.",
+      "planCreated": "Reduction plan created.",
+      "planDeleted": "Reduction plan deleted.",
+      "initiativeCreated": "Environmental initiative registered.",
+      "initiativeUpdated": "Initiative status updated.",
+      "initiativeDeleted": "Environmental initiative deleted.",
+      "operationFailed": "The operation could not be completed. Try again."
+    }
+  },
+  "dataIntegration": {
+    "eyebrow": "Data integration",
+    "title": "Data integration",
+    "subtitle": "Import activity data from CSV files and connect external business systems with API keys.",
+    "tabs": {
+      "csv": "CSV import",
+      "apiKeys": "API keys"
+    },
+    "upload": {
+      "title": "Import from CSV file",
+      "subtitle": "Upload a CSV file to register several activity data records at once.",
+      "drop": "Drag and drop your CSV file here",
+      "limits": "or browse files · .csv up to 1 MB",
+      "browse": "Browse files",
+      "needFormat": "Need the right format?",
+      "template": "Download CSV template",
+      "requiredColumns": "Required columns",
+      "columnsHelp": "Period as YYYY-MM and a positive quantity. The template already includes the identifier of each emission source of your organization."
+    },
+    "preview": {
+      "title": "Review import",
+      "detected": "{{file}} · {{count}} rows detected",
+      "validRows": "{{count}} valid rows",
+      "invalidRows": "{{count}} rows with errors",
+      "rowColumn": "Row",
+      "row": "Row {{row}}:",
+      "source": "Emission source",
+      "period": "Period",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "status": "Status",
+      "valid": "Valid",
+      "skipNote": "Rows with errors will be skipped. Fix them in your file and import it again."
+    },
+    "result": {
+      "COMPLETED": "Import completed",
+      "PARTIALLY_COMPLETED": "Import completed with rejected rows",
+      "REJECTED": "No rows were imported",
+      "summary": "{{accepted}} rows imported and {{rejected}} rejected from {{file}}."
+    },
+    "history": {
+      "title": "Import history",
+      "empty": "No imports yet.",
+      "date": "Date",
+      "origin": "File or system",
+      "channel": "Channel",
+      "status": "Status",
+      "rows": "Imported rows"
+    },
+    "channels": {
+      "CSV": "CSV file",
+      "API": "External system"
+    },
+    "statuses": {
+      "COMPLETED": "Completed",
+      "PARTIALLY_COMPLETED": "Partially completed",
+      "REJECTED": "Rejected"
+    },
+    "issues": {
+      "columns": "The row must have 4 columns.",
+      "period": "The period must be YYYY-MM.",
+      "quantity": "The quantity must be a positive number.",
+      "quantityDigits": "The quantity has too many digits.",
+      "sourceRequired": "The emission source is missing.",
+      "sourceTooLong": "The emission source identifier is too long.",
+      "unitRequired": "The unit is missing.",
+      "unitTooLong": "The unit is too long.",
+      "sourceNotInOrganization": "The emission source does not exist in your organization.",
+      "duplicated": "Repeats the source and period of row {{row}}.",
+      "other": "{{message}}"
+    },
+    "apiKeys": {
+      "title": "API keys for external systems",
+      "description": "An external business system (ERP, BI tool) uses an API key to send or consult the activity data of your organization.",
+      "name": "Name",
+      "namePlaceholder": "e.g. SAP ERP",
+      "create": "Create API key",
+      "empty": "There are no API keys yet.",
+      "key": "Key",
+      "createdAt": "Created",
+      "lastUsedAt": "Last used",
+      "neverUsed": "Never",
+      "status": "Status",
+      "active": "Active",
+      "revoked": "Revoked",
+      "issuedTitle": "API key created: {{name}}",
+      "showOnce": "Copy the key now. For security it is stored encrypted and will not be shown again.",
+      "usage": "Send it in the X-API-Key header to /api/v1/external/activity-data.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "revokeTitle": "Revoke API key",
+      "revokeMessage": "The system that uses {{name}} will lose access immediately. This cannot be undone.",
+      "revokeNamed": "Revoke {{name}}"
+    },
+    "errors": {
+      "notCsv": "Select a file with the .csv extension.",
+      "empty": "The file is empty.",
+      "tooLarge": "The file is larger than 1 MB.",
+      "structure": "The file does not have the required structure. The first row must be: emissionSourceId, period, quantity, unit.",
+      "previewFailed": "The file could not be validated. Try again."
+    },
+    "loadError": {
+      "title": "The data integration could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "validation": {
+      "required": "This field is required."
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "done": "Done",
+      "retry": "Try again",
+      "revoke": "Revoke",
+      "importValid": "Import {{count}} valid rows",
+      "importAnother": "Import another file"
+    },
+    "messages": {
+      "keyRevoked": "API key revoked.",
+      "importFailed": "The file could not be imported. Try again.",
+      "templateFailed": "The template could not be generated. Try again.",
+      "operationFailed": "The operation could not be completed. Try again."
+    }
   }
 }

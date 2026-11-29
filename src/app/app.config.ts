@@ -11,6 +11,8 @@ import { OrganizationRepository } from './organization-management/domain/reposit
 import { OrganizationBackendRepository } from './organization-management/infrastructure/organization-backend.repository';
 import { EmissionsRepository } from './emissions-management/domain/repository/emissions.repository';
 import { EmissionsBackendRepository } from './emissions-management/infrastructure/emissions-backend.repository';
+import { DataIntegrationRepository } from './data-integration/domain/repository/data-integration.repository';
+import { DataIntegrationBackendRepository } from './data-integration/infrastructure/data-integration-backend.repository';
 import { GoalsRepository } from './goals-reduction-plans/domain/repository/goals.repository';
 import { GoalsBackendRepository } from './goals-reduction-plans/infrastructure/goals-backend.repository';
 
@@ -24,6 +26,7 @@ export const appConfig: ApplicationConfig = {
     },
     { provide: EmissionsRepository, useClass: EmissionsBackendRepository },
     { provide: GoalsRepository, useClass: GoalsBackendRepository },
+    { provide: DataIntegrationRepository, useClass: DataIntegrationBackendRepository },
     provideRouter(routes),
     provideHttpClient(withXhr()),
     provideTranslateService({

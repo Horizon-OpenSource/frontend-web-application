@@ -1,4 +1,14 @@
 {
+  "plans": {
+    "select": "Seleccionar plan",
+    "month": "mes",
+    "notice": "Planes académicos: precios y límites propuestos; sin cobros, suscripciones de pago ni restricciones comerciales activas. Cambiar de plan conserva tus datos.",
+    "current": "Plan actual",
+    "change": "Cambiar plan",
+    "save": "Guardar plan",
+    "saved": "Plan actualizado correctamente.",
+    "error": "No se pudo actualizar el plan."
+  },
   "app": {
     "title": "EcoTrack"
   },

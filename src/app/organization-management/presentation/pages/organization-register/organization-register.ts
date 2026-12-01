@@ -10,7 +10,8 @@ import {
   Validators
 } from '@angular/forms';
 
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { PLANS, normalizePlan } from '../../../domain/model/plan';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -81,8 +82,12 @@ export class OrganizationRegister {
     'Ecuador'
   ];
 
+  protected readonly plans = PLANS;
+  private readonly route = inject(ActivatedRoute);
+
   protected readonly form =
     this.formBuilder.nonNullable.group({
+      plan: [normalizePlan(this.route.snapshot.queryParamMap.get('plan')), Validators.required],
 
       organizationName: [
         '',
@@ -177,7 +182,8 @@ export class OrganizationRegister {
         phone:
         value.phone,
 
-        activeUsers: 1
+        activeUsers: 1,
+        plan: value.plan
       })
       .subscribe({
 

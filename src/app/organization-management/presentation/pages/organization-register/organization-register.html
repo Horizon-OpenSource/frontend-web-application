@@ -28,6 +28,15 @@
           </h2>
 
           <div class="form-grid">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'plans.select' | translate }}</mat-label>
+              <mat-select formControlName="plan">
+                @for (plan of plans; track plan.id) {
+                  <mat-option [value]="plan.id">{{ 'iam.plans.' + plan.id | translate }} — {{ plan.price }} / {{ 'plans.month' | translate }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <p class="full-width">{{ 'plans.notice' | translate }}</p>
 
             <mat-form-field
               appearance="outline"

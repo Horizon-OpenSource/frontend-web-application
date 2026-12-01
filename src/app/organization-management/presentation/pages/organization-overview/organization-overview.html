@@ -98,6 +98,29 @@
     </mat-card>
 
 
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>workspace_premium</mat-icon>
+        <mat-card-title>{{ 'plans.current' | translate }}</mat-card-title>
+        <mat-card-subtitle>{{ 'iam.plans.' + normalizePlan(organization.plan) | translate }} — {{ planPrice(organization.plan) }} / {{ 'plans.month' | translate }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ 'plans.notice' | translate }}</p>
+        @if (auth.account()?.role === 'ADMIN') {
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'plans.change' | translate }}</mat-label>
+            <mat-select [value]="chosenPlan() ?? normalizePlan(organization.plan)" (selectionChange)="chosenPlan.set($event.value)" [disabled]="savingPlan()">
+              @for (plan of plans; track plan.id) {
+                <mat-option [value]="plan.id">{{ 'iam.plans.' + plan.id | translate }} — {{ plan.price }} / {{ 'plans.month' | translate }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <button mat-flat-button type="button" (click)="savePlan()" [disabled]="savingPlan() || !chosenPlan() || chosenPlan() === normalizePlan(organization.plan)">{{ 'plans.save' | translate }}</button>
+          @if (planMessage()) { <p role="status">{{ planMessage() | translate }}</p> }
+        }
+      </mat-card-content>
+    </mat-card>
+
     <!-- Quick actions -->
     <section>
 

@@ -16,22 +16,26 @@
       {{ 'iam.subtitles.' + mode | translate }}
     </p>
 
-    @if (mode === 'sign-up' && (selectedPlan || selectedSegment)) {
+    @if (mode === 'sign-up' && selectedSegment) {
     <p class="subtitle">
-      @if (selectedPlan) {
-        {{ 'iam.selectedPlan' | translate }}:
-        {{ 'iam.plans.' + selectedPlan | translate }}
-      }
-
       @if (selectedSegment) {
         {{ 'iam.segments.' + selectedSegment | translate }}
       }
     </p>
 
-    <small>{{ 'iam.planNotice' | translate }}</small>
+
   }
 
   <form #authForm="ngForm" (ngSubmit)="submit()">
+      @if (mode === 'sign-up') {
+        <label for="selectedPlan">{{ 'plans.select' | translate }}</label>
+        <select id="selectedPlan" name="selectedPlan" [(ngModel)]="selectedPlan" required>
+          @for (plan of plans; track plan.id) {
+            <option [value]="plan.id">{{ 'iam.plans.' + plan.id | translate }} — {{ plan.price }} / {{ 'plans.month' | translate }}</option>
+          }
+        </select>
+        <small>{{ 'plans.notice' | translate }}</small>
+      }
 
       @if (mode === 'sign-up') {
 
@@ -165,20 +169,20 @@
           {{ 'iam.pages.forgot-password' | translate }}
         </a>
 
-        <a routerLink="/sign-up">
+        <a routerLink="/sign-up" queryParamsHandling="preserve">
           {{ 'iam.pages.sign-up' | translate }}
         </a>
 
       } @else {
 
-        <a routerLink="/sign-in">
+        <a routerLink="/sign-in" queryParamsHandling="preserve">
           {{ 'iam.pages.sign-in' | translate }}
         </a>
       }
 
       @if (mode === 'accept-invitation') {
 
-        <a routerLink="/sign-up">
+        <a routerLink="/sign-up" queryParamsHandling="preserve">
           {{ 'iam.pages.sign-up' | translate }}
         </a>
 

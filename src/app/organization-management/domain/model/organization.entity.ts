@@ -1,3 +1,5 @@
+import { PlanId } from './plan';
+
 export interface Organization {
   id: number;
   name: string;
@@ -15,4 +17,5 @@ export interface Organization {
   phone: string;
 
   activeUsers: number;
+  plan?: PlanId;
 }

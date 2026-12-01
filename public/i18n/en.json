@@ -1,4 +1,14 @@
 {
+  "plans": {
+    "select": "Select plan",
+    "month": "month",
+    "notice": "Academic plans: proposed prices and limits; no charges, paid subscriptions or active commercial restrictions. Changing plans preserves your data.",
+    "current": "Current plan",
+    "change": "Change plan",
+    "save": "Save plan",
+    "saved": "Plan updated successfully.",
+    "error": "Unable to update the plan."
+  },
   "app": {
     "title": "EcoTrack"
   },

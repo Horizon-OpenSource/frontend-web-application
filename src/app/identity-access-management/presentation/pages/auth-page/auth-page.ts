@@ -21,6 +21,8 @@ import {
   AuthService
 } from '../../../application/auth.service';
 
+import { PLANS, normalizePlan } from '../../../../organization-management/domain/model/plan';
+
 type AuthMode =
   | 'sign-in'
   | 'sign-up'
@@ -62,12 +64,8 @@ export class AuthPage implements OnInit {
   protected password = '';
   protected confirmPassword = '';
 
-  protected readonly selectedPlan =
-      ['basic', 'pro', 'enterprise'].includes(
-        this.route.snapshot.queryParamMap.get('plan') ?? ''
-      )
-      ? this.route.snapshot.queryParamMap.get('plan')
-      : null;
+  protected readonly plans = PLANS;
+  protected selectedPlan = normalizePlan(this.route.snapshot.queryParamMap.get('plan'));
 
     protected readonly selectedSegment =
       ['exporting', 'industrial'].includes(
@@ -176,7 +174,12 @@ export class AuthPage implements OnInit {
                 : '/register-organization';
 
           // Reload to discard any previous account state.
-          window.location.assign(destination);
+          const query = new URLSearchParams();
+          if (destination === '/register-organization') {
+            query.set('plan', this.selectedPlan);
+            if (this.selectedSegment) query.set('segment', this.selectedSegment);
+          }
+          window.location.assign(destination + (query.size ? `?${query}` : ''));
 
           break;
         }

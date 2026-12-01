@@ -55,6 +55,10 @@ export class OrganizationBackendRepository
     changes: Partial<Organization>
   ): Observable<Organization> {
 
+    if (changes.plan !== undefined) {
+      return this.http.patch<Organization>(`${this.baseUrl}/${id}/plan`, { plan: changes.plan });
+    }
+
     return this.http.patch<Organization>(
       `${this.baseUrl}/${id}`,
       changes
